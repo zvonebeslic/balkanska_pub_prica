@@ -1,0 +1,427 @@
+{
+  "version": 2,
+  "date": "2027-01-05",
+  "generatedAt": "2026-12-01T10:42:29.672Z",
+  "questionCount": 30,
+  "sourceFileCount": 17,
+  "selectionPolicy": "unique-in-month-and-not-used-in-previous-month",
+  "questions": [
+    {
+      "id": "daily-f02b8212",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Svi znamo za poslovicu koja kaže da je 'bolje imati vrapca u ruci nego koga na grani?",
+      "answers": [
+        "Goluba",
+        "Golub"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-94429e87",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koji je portorikanski glazbenik prije svjetske slave pakirao namirnice u supermarketu, a umjetničko ime nadahnuo uspomenom na dječji kostim zeca u kojem je izgledao ljutito?",
+      "answers": [
+        "Bad Bunny",
+        "Bed Bani",
+        "Benito Antonio Martínez Ocasio",
+        "Benito Martinez",
+        "Benito Ocasio",
+        "Antonio Ocasio",
+        "Antonio Martinez"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-f95358a9",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Koji ples možemo spojiti s dizajnom jedne Adidasove nogometne lopte, prvi put napravljene za SP 1978. godine u Argentini?",
+      "answers": [
+        "Tango"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-4b6c95db",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Koja je tradicionalna japanska umjetnost savijanja papira glavna inspiracija za izgled likova i svijeta u jednoj od igara iz serijala Paper Mario?",
+      "answers": [
+        "Origami"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7d86e7b2",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Kako nazivamo vrstu zvuka čija frekvencija ne prelazi 20 Hz?",
+      "answers": [
+        "Infrazvuk",
+        "Infrasound",
+        "Infrasaund"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-4063de69",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Kako se zvao porobljeni Afrikanac iz Maroka koji je preživio Narváezovu ekspediciju i poslije kao vodič krenuo u potragu za Cíbolom?",
+      "answers": [
+        "Estevanico",
+        "Estebanico",
+        "Estévan",
+        "Estevan",
+        "Mustafa Azemmouri",
+        "Esteban",
+        "Dorantes",
+        "Azemuri",
+        "Azemmouri"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-b8f316e5",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koji je irski televizijski voditelj celebrityje okupljao na crvenom kauču, a gledateljima u crvenom stolcu davao priliku za priču prije mogućeg prevrtanja?",
+      "answers": [
+        "Graham Norton",
+        "Gram Norton",
+        "Norton"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2ce82f01",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "'Lakše se diše' uz koje bombone?",
+      "answers": [
+        "Bronhi",
+        "Bronhie",
+        "Bronhije",
+        "Bronhe"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-8f994e46",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Koji je maleni britanski automobil iz 1959.g. revolucionarno iskoristio prostor postavljanjem motora poprečno i pogonom na prednje kotače?",
+      "answers": [
+        "Mini",
+        "Morris Mini",
+        "Austin Mini",
+        "Original Mini",
+        "Mini Morris",
+        "Mini Moris",
+        "Oridžinal Mini",
+        "Astin Mini",
+        "Mini Austin",
+        "Mini Astin"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-43a3e470",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Koji se veliki mediteranski otok nalazi u sastavu Francuske?",
+      "answers": [
+        "Korzika",
+        "Corsica",
+        "Corse",
+        "Korza",
+        "Corsa",
+        "Corsa",
+        "Korze"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c2cc9c15",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "U kojoj se državi spajaju Plavi i Bijeli Nil?",
+      "answers": [
+        "Sudan",
+        "Sudanu"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-78a8677a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Film",
+      "question": "Tko je režirao 'Gladijatora 2'?",
+      "answers": [
+        "Ridley Scott",
+        "Ridli Skot",
+        "Scott",
+        "Skot"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-44458f17",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "U knjizi Kraljević i Prosjak Edward Tudor je bio tko?",
+      "answers": [
+        "Kraljević",
+        "Kralj",
+        "Princ",
+        "Prince",
+        "Prins",
+        "King"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-5cd5d67d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Koji je dominikanski redovnik sudjelovao u ekspediciji Francisca de Orellane niz rijeku Amazonu i ostavio najvažniji pisani izvještaj o tom putovanju?",
+      "answers": [
+        "Gaspar de Carvajal",
+        "Gaspar Carvajal",
+        "Gaspar de Karvahal",
+        "Carvajal",
+        "Karvahal",
+        "Gašpar Karvahal"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-544d4c84",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Koji je košarkaški klub iz Pireja, prepoznatljiv po crveno-bijelim bojama, najveći rival atenskog Panathinaikosa u grčkom 'Derbiju vječnih neprijatelja'?",
+      "answers": [
+        "Olympiacos",
+        "Olimpijakos"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7d88b2ae",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Koji je američki predsjednik zaslužan za mir na Balkanu i potpisivanje Daytonskog sporazuma?",
+      "answers": [
+        "Bill Clinton",
+        "Bil Klinton",
+        "Clinton",
+        "Klinton"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c32ba147",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AntickiRim",
+      "question": "Kakav oblik vladavine, tj. suradnju cara sa senatom, uvodi prvi rimski car August?",
+      "answers": [
+        "Principat"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-997ab75d",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "FloraFauna",
+      "question": "Koja grana zoologije se bavi proučavanjem gmazova i vodozemaca?",
+      "answers": [
+        "Herpetologija"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-856dd987",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Film",
+      "question": "Tko je uz Matta Damona napisao scenarij za film 'Good Will Hunting'?",
+      "answers": [
+        "Ben Affleck",
+        "Ben Aflek",
+        "Affleck",
+        "Aflek"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-f7f537ca",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "FloraFauna",
+      "question": "Kuna bjelica, tri lava te koza svoje su mjesto našli na zastavi koje države?",
+      "answers": [
+        "Hrvatske",
+        "Hrvatska",
+        "Hr",
+        "Hrv",
+        "Cro",
+        "Croatie",
+        "Croatia",
+        "Kroejša",
+        "Kroejše"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-5a1390b7",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "Ostalo",
+      "question": "Kako se zove Zemljin najveći prirodni satelit?",
+      "answers": [
+        "Mjesec",
+        "Moon"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-5db9c020",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "Koji je poznati japanski brend fotoaparata svoje ime dobio prema nazivu Kwanon, inspiriranom budističkim božanstvom milosrđa?",
+      "answers": [
+        "Canon",
+        "Kanon"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-32d662eb",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Dovršite poslovicu o složnoj obitelji: 'Gdje čeljad nije bijesna, ni kuća nije...'?",
+      "answers": [
+        "Tijesna",
+        "Tisna"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c5d0817d",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Ostalo",
+      "question": "Ako pričamo o 4 nebeske kineske životinje, spomenuti ćemo Tigra, Zmaja, Pticu i koga još?",
+      "answers": [
+        "Kornjaču"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-d5a1f496",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "U kojoj je zgradi u Philadelphiji potpisan Ustav SAD-a?",
+      "answers": [
+        "Independence Hall",
+        "Dvorana Neovisnosti",
+        "Zgrada Neovisnosti",
+        "Independenc Hal",
+        "Hall of Independence",
+        "Hal of Independenc"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-0ee8b0c0",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Koja je prva videoigra ikada odigrana u svemiru, kada ju je ruski kozmonaut 1993. godine ponio na postaju Mir?",
+      "answers": [
+        "Tetris"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-ed13a7ec",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "'Vrata svih naroda' ili Kserksova vrata dao je sagraditi kralj Kserkso I. 475.g. pr. Kr. a predstavaljala su monumentalni ulazni portal u koji drevni perzijski grad?",
+      "answers": [
+        "Perzepolis",
+        "Persepolis",
+        "Parsa",
+        "Parsu",
+        "Taht-e Džamšid",
+        "Tahsti Džamšid",
+        "Čehel Minar"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2ece4bb1",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Kako se naziva član posade koji upravlja čamcem i koordinira veslače, ali sam ne vesla?",
+      "answers": [
+        "Kormilar",
+        "Kormilo"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-a8537400",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Glazba",
+      "question": "Tko pjeva pjesmu 'Lose Yourself' iz 2002.?",
+      "answers": [
+        "Eminem",
+        "Marshall Bruce Mathers 3"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-a638ac4e",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "Koji je francuz napisao najpoznatiju verziju Mačka u Čizmama?",
+      "answers": [
+        "Charles Perrault",
+        "Šarl Pero",
+        "Čarls Pero",
+        "Perrault",
+        "Pero",
+        "Perot"
+      ],
+      "image": null
+    }
+  ]
+}

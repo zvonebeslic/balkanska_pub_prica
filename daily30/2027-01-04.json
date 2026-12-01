@@ -1,0 +1,432 @@
+{
+  "version": 2,
+  "date": "2027-01-04",
+  "generatedAt": "2026-12-01T10:42:29.672Z",
+  "questionCount": 30,
+  "sourceFileCount": 17,
+  "selectionPolicy": "unique-in-month-and-not-used-in-previous-month",
+  "questions": [
+    {
+      "id": "daily-bd81e594",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Ostalo",
+      "question": "Koji planet je poznat po svojim prstenovima građenim od leda i stijena?",
+      "answers": [
+        "Saturn"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-961c4e1c",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "FloraFauna",
+      "question": "Kako zovemo blisku, često dugotrajnu interakciju dvaju organizama različitih vrsta?",
+      "answers": [
+        "Simbioza"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-9dc4a3b8",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Iako nema more, koja država ima vaterpolo reprezentaciju sa čak 9 olimpijskih zlata, što je čini daleko najuspješnijom u povijesti tog sporta?",
+      "answers": [
+        "Mađarska",
+        "Magyarorszcag",
+        "Mađarorzag",
+        "Hungary",
+        "Hangari",
+        "Mađari",
+        "Magyari"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-8c355481",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "U kojem se irskom gradu nalazi Guinnessova povijesna pivovara St. James's Gate?",
+      "answers": [
+        "Dublin",
+        "Dublinu",
+        "Dablin",
+        "Dablinu"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c937783d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Koji kemijski element poznamo po simbolu 'Li'?",
+      "answers": [
+        "Litij",
+        "Litium",
+        "Lithium",
+        "Litijum"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-ac7beb35",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AntickiRim",
+      "question": "Tko je Posejdonov pandan u rimskoj mitologiji?",
+      "answers": [
+        "Neptun"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-34ec4343",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Nakon Bitke za Britaniju, koji je britanski premijer izrekao znamenitu pohvalu pilotima riječima da 'nikada toliko mnogo ljudi nije dugovalo toliko malom broju'?",
+      "answers": [
+        "Winston Churchill",
+        "Vinston Črčil",
+        "Churchill",
+        "Čurčil",
+        "Črčil"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-e29fcbe9",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Koji je britanski istraživač krenuo prema Južnom polu 1911.g. s ciljem da na njega dođe prvi u povijesti, stigao ondje tek nakon Roalda Amundsena, a zatim sa svojim ljudima stradao tijekom povratka?",
+      "answers": [
+        "Robert Falcon Scott",
+        "Robert Falkon Skot",
+        "Falcon Scott",
+        "Falkon Skot",
+        "Scott",
+        "Skot"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-ae29bb1e",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "U standardnoj dvoranskoj odbojci, koliko dodira lopte najviše smije napraviti jedna momčad prije slanja lopte preko mreže?",
+      "answers": [
+        "3",
+        "Tri",
+        "Three",
+        "Tre",
+        "III"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-4053989d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Kojim su planinskim lancem Španjolska i Portugal odvojeni od ostatka Europe?",
+      "answers": [
+        "Pirinejima",
+        "Pirineji",
+        "Pyrenees",
+        "Pirinejs",
+        "Pirines",
+        "Pirenes"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7853e18e",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Film",
+      "question": "Tko je režirao kultnu trilogiju 'Kum'?",
+      "answers": [
+        "Francis Ford Coppola",
+        "Francis Ford Kopola",
+        "Coppola",
+        "Kopola"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-984b9975",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "Uz bijelu, koja još boja prekriva kocke na BMW-ovu logu?",
+      "answers": [
+        "Plava",
+        "Blue",
+        "Blu",
+        "Blau"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-59aa9724",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "Jedna od najpopularnijih svjetskih bajki, ona o Ivici i Marici, nastala je iz pera koje braće?",
+      "answers": [
+        "Grimm",
+        "Grim"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-50df4f40",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Film",
+      "question": "Kako se zove planet s kojeg dolazi Superman?",
+      "answers": [
+        "Krypton",
+        "Kripton"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-8903f378",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Glazba",
+      "question": "S kojim singlom je debitirala Britney Spears te se odmah vinula na vrhove svjetskih ljestvica?",
+      "answers": [
+        "Baby One More Time",
+        "Bejbi on mor tajm"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-4cf8e56f",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Koliko je predsjednika SAD-a obnašalo dužnost za vrijeme života kraljice Elizabete II.?",
+      "answers": [
+        "17",
+        "17.",
+        "Sedamnaest",
+        "Seventeen",
+        "XVII.",
+        "XVII"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7a8ca2ee",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "'Tupras Stadyumu' je nogometni stadion na kojem svoje domaće utakmice igra koji velikan turskog nogometa?",
+      "answers": [
+        "Besiktas",
+        "Bešiktaš"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-f9ae7071",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Čijoj svjetlosti je potrebno 8 minuta i 19 sekundi da bi stigla do Zemlje prelazeći udaljenost od 150 milijuna kilometara?",
+      "answers": [
+        "Sunčevoj"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2ea20dab",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Koju ličnost tražimo, ako znamo da je izabran za gradonačelnika Buffaloa, za guvernera New Yorka i za predsjednika SAD-a?",
+      "answers": [
+        "Grover Cleveland",
+        "Cleveland",
+        "Klivelend",
+        "Klevelend",
+        "Kleveland",
+        "Clevelanda",
+        "Klivelenda",
+        "Klevelenda",
+        "Klevelanda"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-57563810",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Na kojem moru Sirija ima obalu?",
+      "answers": [
+        "Sredozemnom",
+        "Mediteranskom",
+        "Sredozemno",
+        "Mediteransko",
+        "Mediterranean",
+        "Mediteraneam",
+        "Mediteranejam",
+        "Mediteranu",
+        "Mediteran"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-975ad238",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Što je, prema narodnoj poslovici, najbolje kovati dok je vruće?",
+      "answers": [
+        "Željezo",
+        "Metal",
+        "Čelik"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c821b27b",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Koje je pravo ime CJ-ja, glavnog protagonista igre GTA: San Andreas?",
+      "answers": [
+        "Carl Johnson",
+        "Karl Džonson",
+        "Johnson",
+        "Džonson"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-14570b07",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Glazba",
+      "question": "Tko je sa Justinom Bieberom otpjevao pjesmu 'Stay'?",
+      "answers": [
+        "The Kid Laroi",
+        "D Kid Laroi",
+        "Kid Laroi",
+        "Charlton Kenneth Jeffrey Howard",
+        "Laroi"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-6e65a87a",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "U kojoj bajci možemo susresti ‘Monstra’, divovsko morsko čudovište koje guta brodove i njihove posade?",
+      "answers": [
+        "Pinokiju",
+        "Pinokijo",
+        "Pinokiu",
+        "Pinokio",
+        "Pinocchio",
+        "Pinocchiu",
+        "Pinochio",
+        "Pinochiu"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2709abb0",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Kako se zove prapovijesni megalitski spomenik u južnoj Engleskoj, sastavljen od golemih kamenih blokova postavljenih u koncentrične krugove, koji se smatra jednim od najpoznatijih arheoloških lokaliteta na svijetu?",
+      "answers": [
+        "Stonehenge",
+        "Stonhendž",
+        "Stonheng"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-9cd74f1c",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koji je britanski rocker 1982.g. na koncertu u Des Moinesu odgrizao glavu šišmišu, tvrdeći poslije da je mislio da je riječ o gumenoj igrački?",
+      "answers": [
+        "Ozzy Osbourne",
+        "Ozzy",
+        "Ozi Osburn",
+        "Osbourne",
+        "Osburn"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-f933457c",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Koji ocean zapljuskuje zapadnu obalu Južne Amerike?",
+      "answers": [
+        "Tihi ocean",
+        "Pacifik",
+        "Pacifički",
+        "Tihi",
+        "Pacific"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-97ecfe7b",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "FloraFauna",
+      "question": "Kako se zove nastamba u kojoj žive pčele?",
+      "answers": [
+        "Košnica"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c3c759d6",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koja je američka glazbena zvijezda zanimanje za izvanzemaljce 2021.g. pretvorila u dokumentarni serijal 'Unidentified', u kojem je s ekipom istraživala neobične susrete?",
+      "answers": [
+        "Demi Lovato",
+        "Demi",
+        "Lovato"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-005a2159",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Kako se naziva njemački stil piva čije ime doslovno upućuje na dim, a posebno se povezuje s Bambergom?",
+      "answers": [
+        "Rauchbier",
+        "Rauhbir",
+        "Rauch beer",
+        "Dimljeno pivo"
+      ],
+      "image": null
+    }
+  ]
+}

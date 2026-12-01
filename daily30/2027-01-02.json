@@ -1,0 +1,434 @@
+{
+  "version": 2,
+  "date": "2027-01-02",
+  "generatedAt": "2026-12-01T10:42:29.672Z",
+  "questionCount": 30,
+  "sourceFileCount": 17,
+  "selectionPolicy": "unique-in-month-and-not-used-in-previous-month",
+  "questions": [
+    {
+      "id": "daily-d5637179",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Kako se naziva visoki uspravni stup na brodu koji nosi jedra?",
+      "answers": [
+        "Jarbol"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-59d86cdf",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koja je američka pjevačica i glumica 2018.g. otkrila da su dvije njezine kujice klonovi pokojne ljubimice Samanthe, izazvavši raspravu o kloniranju kućnih ljubimaca?",
+      "answers": [
+        "Barbra Streisand",
+        "Barbara Strejsend",
+        "Streisand",
+        "Strejsend"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-32cbae90",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Ostalo",
+      "question": "Kako se naziva blagdan u islamu kojim se završava mjesec posta ramazana?",
+      "answers": [
+        "Ramazanski bajram",
+        "Eid al-Fitr",
+        "Ramazan"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-90b12bd2",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Koji je američki predsjednik tijekom Hladnog rata popularizirao poslovicu 'Vjeruj, ali provjeri', koristeći je u razgovorima o nuklearnom razoružanju sa Sovjetskim Savezom?",
+      "answers": [
+        "Ronald Reagan",
+        "Ronald Regan",
+        "Reagan",
+        "Regan",
+        "Rigen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-457c38e6",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "FloraFauna",
+      "question": "Koju životinju je rimski car Kaligula proglasio rimskim građaninom a namjeravao ju je imenovati i konzulom?",
+      "answers": [
+        "Konja",
+        "Konj",
+        "Konji",
+        "Konjevi"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-1a8d4097",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Koja japanska kompanija razvija nogometni serijal eFootball, ranije poznat kao Pro Evolution Soccer?",
+      "answers": [
+        "Konami"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-740e8190",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Koji je nizozemski plemić od habsburškog službenika postao vodeći protivnik Filipa II. i toliko važna figura nizozemske borbe za neovisnost da ga se danas naziva Ocem domovine?",
+      "answers": [
+        "Vilim I. Oranski",
+        "Vilim I. Oranjski",
+        "Vilim prvi Oranjski",
+        "Willem de Zwijger",
+        "Vilim šutljivi",
+        "Willem I. Oransky"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-0833b8b2",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koja je pjevačica početkom devedesetih, nakon eurovizijske slave u ružičastoj haljini, napustila regionalnu scenu i u Americi nastavila život kao Tatiana Cameron?",
+      "answers": [
+        "Tajči"
+      ],
+      "image": null,
+      "rarity": "silver"
+    },
+    {
+      "id": "daily-028cc016",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Američki predsjednik priseže zakletvom na mandat od koliko godina?",
+      "answers": [
+        "4",
+        "Četiri",
+        "IV",
+        "Four",
+        "For"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-88663baf",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Koja je marka sportske odjeće, obuće i opreme, dizajnirala svaku službenu loptu svjetskih prvenstava od 1970.g. do danas?",
+      "answers": [
+        "Adidas"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-22eeca15",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Koji je konstruktor grčkog podrijetla osmislio originalni Mini, jedan od najutjecajnijih malih automobila 20. stoljeća?",
+      "answers": [
+        "Alec Issigonis",
+        "Alek Issigonis",
+        "Alec Isigonis",
+        "Alek Isigonis",
+        "Issigonis",
+        "Isigonis"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-77538f29",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "AntickiRim",
+      "question": "S kojim germanskim narodom, tj. 'ljudima na granici' , ratuje rimski car Marko Aurelije, doživljava teške poraze te naposlijetu sklapa mir?",
+      "answers": [
+        "Markomani",
+        "Markomanima",
+        "Marcomanni",
+        "Markamannen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-5f956539",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Dioksid kojeg kemijskog elementa čini gotovo 60% mase kontinenata te oko 48% oceanske kore?",
+      "answers": [
+        "Silicija",
+        "Silicij",
+        "Siliciuma",
+        "Silicium",
+        "Silicon",
+        "Silikon"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-0ebff2b5",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Film",
+      "question": "U kojem filmu glume Brad Pitt i Edward Norton kao osnivači jednog tajnog kluba?",
+      "answers": [
+        "Klub boraca",
+        "Fight Club",
+        "Fajt klub"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-103be051",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Glazba",
+      "question": "Kako se zove pjevačica hita 'Thank U, Next'?",
+      "answers": [
+        "Ariana Grande",
+        "Grande",
+        "Ariana Grande Butera"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-faec4803",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Tko je 4. ožujka (marta) 1861.g. predao bijelu kuću Abrahamu Lincolnu?",
+      "answers": [
+        "James Buchanan",
+        "Buchanan",
+        "Džejms Bukenen",
+        "Džejms Bjukenen",
+        "Bukenen",
+        "Bjukenen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-661d96f9",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Ostalo",
+      "question": "Kako se zove poznata muslimanska sveta knjiga otkrivena Muhamedu?",
+      "answers": [
+        "Kur'an",
+        "Kuran",
+        "Qur'an"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-e6903368",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "U Gulliverovim putovanjima, kako se zove leteći otok nastanjen znanstvenicima i glazbenicima?",
+      "answers": [
+        "Laputa"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-839ab137",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Koji je hrvatski košarkaš tijekom utakmica protiv Dream Teama posebno privlačio pažnju Michaela Jordana i Scottieja Pippena jer su ga Chicago Bullsi već izabrali na NBA draftu?",
+      "answers": [
+        "Toni Kukoč",
+        "Kukoč"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2904eef7",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Nakon deset godina neuspješne opsade Ahejci su se pretvarali da odlaze, a pred Trojom su ostavili golemi drveni predmet koji su Trojanci unijeli u grad. Unutra su bili skriveni ahejski vojnici a predmet je bio izgrađen u obliku koje životinje?",
+      "answers": [
+        "Konja",
+        "Konj",
+        "Horse",
+        "Hors",
+        "Pferd",
+        "Pfead"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-4448e519",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "FloraFauna",
+      "question": "Koja azijska biljka ima miris pokvarenog mesa a može se pohvaliti najvećim cvijetom na svijetu koji može dosegnuti i do jednog metra u promjeru?",
+      "answers": [
+        "Rafflesia",
+        "Rafflesia arnoldii",
+        "Cvijet lešina"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-41814334",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Kako se naziva oružje nalik luku koje iz mehanizma ispaljuje kratke strijele?",
+      "answers": [
+        "Samostrel",
+        "Arbalet",
+        "Crossbow",
+        "Krosbov"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-27bab504",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "Koji je danski pivar 1847. godine osnovao pivovaru Carlsberg, čiji je prvi dio imena posvetio svom sinu Carlu?",
+      "answers": [
+        "Jacob Christian Jacobsen",
+        "J. C. Jacobsen",
+        "Jacobsen",
+        "Jakobsen",
+        "Jacob Jacobsen",
+        "Jakob Jakobsen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-54288953",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "AntickiRim",
+      "question": "Koja je katolička svetica i čudotvorka umrla u 30-oj godini života kao redovnica u Egiptu, a rodila se u senatorskoj obitelji u Carigradu te bila rodbinski povezana sa carem Teodezijem?",
+      "answers": [
+        "Eufrazija",
+        "Euphrasia",
+        "Eufrozina"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-24cf2a89",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Film",
+      "question": "Tko je režirao 'Inception' i 'Interstellar'?",
+      "answers": [
+        "Christopher Nolan",
+        "Kristofer Nolan",
+        "Nolan"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-b1e3bc52",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Kako se zove protivnik iz videoigre Elden Ring koji čuva pristup dvorcu Stormveil a poznat je po rečenici 'Foul Tarnished'?",
+      "answers": [
+        "Margit",
+        "Margit the Fell Omen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-cf2db2cf",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Pont Neuf,  Pont au Change, Pont au Double i Petit Pont su mostovi koji povezuju koji europski grad?",
+      "answers": [
+        "Pariz",
+        "Paris"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-f4e1ed90",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Dovršite poslovicu koja poručuje da jasni financijski odnosi čuvaju dobre odnose: 'Čist račun, duga...'?",
+      "answers": [
+        "Ljubav",
+        "Love",
+        "Lov"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-439b0d39",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Prve tri atomske bombe ikad napravljene nosile su ime Trinity (Trojstvo). Dvije su bačene na Japan a jedna je detonirana na području koje današnje države?",
+      "answers": [
+        "SAD-a",
+        "SAD",
+        "US",
+        "USA",
+        "USA-a",
+        "US-a",
+        "United States",
+        "Junajted Stejts",
+        "Sjedinjene Države",
+        "Sjedinjenih Država",
+        "Americe",
+        "Americas",
+        "Amerikas",
+        "Amerike",
+        "Američke",
+        "Amerika",
+        "Sjedinjene Američke Države",
+        "United States of America",
+        "Junajted Stejts of Amerika"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-ff21395e",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Zemljopis",
+      "question": "Sa kojim nacionalnim prirodnim rezervatom u Keniji, graniči Tanzanijski Nacionalni Park Serengeti?",
+      "answers": [
+        "Massai Mara",
+        "Masai",
+        "Mara",
+        "Masaji Mara",
+        "Massaimara",
+        "Masaimara",
+        "Masajimara"
+      ],
+      "image": null
+    }
+  ]
+}

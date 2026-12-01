@@ -1,0 +1,456 @@
+{
+  "version": 2,
+  "date": "2027-01-27",
+  "generatedAt": "2026-12-01T10:42:29.672Z",
+  "questionCount": 30,
+  "sourceFileCount": 17,
+  "selectionPolicy": "unique-in-month-and-not-used-in-previous-month",
+  "questions": [
+    {
+      "id": "daily-de91f561",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "Microsoft-ov logo se pored imena, sastoji i od 4 kvadrata različitih boja, a najtamnija u tim kvadratima je koja boja?",
+      "answers": [
+        "Plava",
+        "Blue",
+        "Blu",
+        "Modra",
+        "Plavo"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-b16baaf1",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "Koji legendarni dvobojni slatki namaz proizvodi kompanija Takovo iz srpskog grada Gornjeg Milanovca?",
+      "answers": [
+        "Eurokrem",
+        "Eurocream"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-300556a9",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Turneja četiri skakaonice se tradicionalno održava u novogodišnje vrijeme, a koliko se tih skakaonica nalazi u Njemačkoj?",
+      "answers": [
+        "2",
+        "Dvije",
+        "Dvi",
+        "Two",
+        "Tu",
+        "Tvu",
+        "Ii",
+        "Zweii",
+        "Cvaj",
+        "Duo"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-bcd1a079",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "U kojem se morskom prolazu između Engleske i Francuske 1588.g. odigrala odlučujuća bitka kod Gravelinesa između Engleza i Španjolske armade?",
+      "answers": [
+        "La Manche",
+        "Engleski kanal",
+        "English Channel",
+        "Lamanš",
+        "La manš",
+        "Lamanche",
+        "La manša",
+        "Lamanša",
+        "Lamanchea",
+        "La manchea"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-299e79fa",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Zemljopis",
+      "question": "Manila je glavni grad koje države?",
+      "answers": [
+        "Filipina",
+        "Filipini",
+        "Philippines",
+        "Filipines"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-b19893dc",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Koliko je 999 × 1?",
+      "answers": [
+        "999",
+        "Devetsto devedeset devet",
+        "CMXCIX",
+        "Devet devet devet"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-123ddc63",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Koje slovo se nalazi na početku svake riječi u imenu navijača Dinama iz Zagreba?",
+      "answers": [
+        "B"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2525b6c5",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "Tko je napisao pustolovni roman u kojem je glavni lik brodolomac Robinson Crusoe?",
+      "answers": [
+        "Daniel Defoe",
+        "Daniel Defo",
+        "Danijel Defo",
+        "Defoe",
+        "Defo"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-3e937b17",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koji je frontmen Rolling Stonesa 2016.g. s plesačicom Melanie Hamrick dobio osmo dijete, iako je tada već imao 73 godine?",
+      "answers": [
+        "Mick Jagger",
+        "Mik Džeger",
+        "Jagger",
+        "Džeger",
+        "Mick",
+        "Mik"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-895c947a",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "Zemljopis",
+      "question": "Koji indijski grad, smješten usred pustinje Thar, nosi nadimak 'Zlatni grad' zbog građevina od žućkastog pješčenjaka, a poznat je po veličanstvenoj tvrđavi koja se uzdiže iznad njegovih ulica?",
+      "answers": [
+        "Jaisalmer",
+        "Džajsalmer",
+        "Jajsalmer"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2c47fb71",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "'Koliko ljudi, toliko...' Čega, prema poslovici, ima jednako mnogo kao ljudi?",
+      "answers": [
+        "Ćudi"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-6632125a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Kojim se zajedničkim nazivom zovu subatomske čestice koje grade svu poznatu materiju?",
+      "answers": [
+        "Fermioni",
+        "Fermion"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-8c949180",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "AntickiRim",
+      "question": "'Noli turbare circulos meos' je uzrečica koju uzvikuje koji slavni grčki matematičar prije pogibije od rimske ruke?",
+      "answers": [
+        "Arhimed",
+        "Arkhimedes"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-97364c4c",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "FloraFauna",
+      "question": "Kako se naziva grana biologije koja proučava životinje?",
+      "answers": [
+        "Zoologija"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-fb013c3d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Koji je perzijski kralj tijekom pohoda na Grčku dao izgraditi dva pontonska mosta od povezanih brodova preko Helesponta, a prema antičkim grčkim izvorima nakon što je oluja uništila prve mostove naredio da se more simbolično išiba i okuje lancima?",
+      "answers": [
+        "Xerkso",
+        "Kserkso",
+        "Xerxo",
+        "Kserxo",
+        "Xerkso prvi",
+        "Kserkso prvi",
+        "Xerxo prvi",
+        "Kserxo prvi",
+        "Xerkso Veliki",
+        "Kserkso Veliki",
+        "Xerxo Veliki",
+        "Kserxo Veliki",
+        "Xerkso I.",
+        "Kserkso I.",
+        "Xerxo I.",
+        "Kserxo I.",
+        "Xerkso 1.",
+        "Kserkso 1.",
+        "Xerxo 1.",
+        "Xerxes",
+        "Kserkses",
+        "Kserxo 1.",
+        "Xerkso 1. Veliki",
+        "Kserkso 1. Veliki",
+        "Xerxo 1. Veliki",
+        "Kserxo 1. Veliki",
+        "Xerkso Prvi Veliki",
+        "Kserkso Prvi Veliki",
+        "Xerxo Prvi Veliki",
+        "Kserxo Prvi Veliki",
+        "Xerkso First",
+        "Kserkso First",
+        "Xerxo First",
+        "Xerkso 1st",
+        "Kserkso 1st",
+        "Kserxo First"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-0e846c65",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Koji se talijanski grad nalazi u imenu Leonarda da Vincija?",
+      "answers": [
+        "Vinci",
+        "Vinći"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-6788b576",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Ostalo",
+      "question": "U kojoj se poslanici Korinćanima nalazi poznati citat o ljubavi 'Ljubav je strpljiva, ljubav je dobrostiva'?",
+      "answers": [
+        "Prvoj",
+        "1.",
+        "U prvoj",
+        "U 1.",
+        "U prvoj poslanici",
+        "1st",
+        "First",
+        "Frst"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-79b2e66f",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Glazba",
+      "question": "Koji je bend snimio pjesmu 'Smells Like Teen Spirit'?",
+      "answers": [
+        "Nirvana"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-42c7eb7c",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "Tko je napisao fantastičnu knjigu za djecu o dječaku Jamesu i divovskoj breskvi?",
+      "answers": [
+        "Roald Dahl",
+        "Dahl",
+        "Dal",
+        "Rouald Dal"
+      ],
+      "image": null,
+      "rarity": "silver"
+    },
+    {
+      "id": "daily-3c8ffaa5",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Ostalo",
+      "question": "Kako se naziva proces prilagodbe organizma na veće nadmorske visine i manjak kisika?",
+      "answers": [
+        "Aklimatizacija"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-45b5f4b6",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Strastveni navijači kojeg nogometnog kluba su princ William od Walesa i bivši britanski premijer David Cameron?",
+      "answers": [
+        "Aston Ville",
+        "Aston Villa",
+        "Aston Vilja",
+        "Aston Vilje",
+        "Villa",
+        "Ville",
+        "Vilja",
+        "Vilje"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7bfdab64",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Film",
+      "question": "U filmu 'Društvo mrtvih pjesnika' (Dead Poets Society), koju latinsku frazu profesor Keating stalno ponavlja učenicima da najbolje iskoriste dan?",
+      "answers": [
+        "Carpe Diem",
+        "Karp diem"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-e61eb02a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Koja je kompanija 1982.g. objavila originalnu arkadnu videoigru Q*bert?",
+      "answers": [
+        "Gottlieb",
+        "Gotlib",
+        "Gotlibe"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-bd12ac49",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "U koju su se borilačku vještinu razvile Tomari-Te, Naha-Te i Shuri-Te?",
+      "answers": [
+        "Karate",
+        "Carate"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-fd77e542",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Iz koje je države kompanija Nokia, čiji su mobilni telefoni pomogli pretvoriti Snake u jednu od najpoznatijih mobilnih igara svog vremena?",
+      "answers": [
+        "Finske",
+        "Finland",
+        "Finlend",
+        "Finska",
+        "Finns",
+        "Fins",
+        "Fin"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-d5ed8ad9",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Što, prema poslovici, gradi kuću, dok je nesloga razgrađuje?",
+      "answers": [
+        "Sloga"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-ed7eec4d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Koja je Ahilejeva tjelesna točka postala simbol nečije jedine slabosti?",
+      "answers": [
+        "Peta",
+        "Ahilova Peta",
+        "Tetiva",
+        "Ahilova tetiva"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-aa3e8615",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Film",
+      "question": "Tko je utjelovio Nadu, u filmu 'Bitka na Neretvi'?",
+      "answers": [
+        "Milena Dravić",
+        "Dravić"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-80b7316c",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Glazba",
+      "question": "Koja je pjevačica izvela pjesmu 'My Heart Will Go On'?",
+      "answers": [
+        "Celine Dion",
+        "Selin Dion",
+        "Dion",
+        "Céline Marie Claudette Dion"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2509ba06",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Koji se nizozemski DJ, ako uzmemo u obzir prezimena, može poistovjetiti sa osmim američkim predsjednikom?",
+      "answers": [
+        "Armin Van Buuren",
+        "Armin Van Buren",
+        "Van Buuren",
+        "Van Buren"
+      ],
+      "image": null
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "version": 2,
+  "date": "2027-01-22",
+  "generatedAt": "2026-12-01T10:42:29.672Z",
+  "questionCount": 30,
+  "sourceFileCount": 17,
+  "selectionPolicy": "unique-in-month-and-not-used-in-previous-month",
+  "questions": [
+    {
+      "id": "daily-48882abb",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Kakve zrake bi pomoću Morseova koda napisali kao: crta, dvije točke, crta?",
+      "answers": [
+        "X Zrake",
+        "Iks Zrake",
+        "X",
+        "X  Rays",
+        "X Ray",
+        "Xrays",
+        "Xray",
+        "X Rejs",
+        "X Rej",
+        "Xrejs",
+        "Xrej",
+        "Xzrake",
+        "Ikszrake"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-b854d5cd",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Na koju su karipsku otočnu državu SAD 1983.g. poslale vojsku kako bi tamo srušile komunistički režim?",
+      "answers": [
+        "Granada",
+        "Granadu",
+        "Granade"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-b8fc6fc4",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Film",
+      "question": "Koji mač je Aragorn dobio nakon što je ponovno iskovan od Narsila, kako bi u boj pozvao vojsku mrtvih?",
+      "answers": [
+        "Anduril"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-e8dc9ae1",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Uz obalu kojeg se današnjeg tuniskog otoka 1560.g. odigrala velika pomorska bitka u kojoj je osmanska flota porazila kršćanski savez?",
+      "answers": [
+        "Đerba",
+        "Djerba",
+        "Jerba",
+        "Džerba",
+        "Djerbe",
+        "Džerbe",
+        "Jerbe"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c749947a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Od koliko se slova sastojalo feničko pismo, prvo fonetsko pismo na svijetu u kojemu je svaki glas imao svoj znak?",
+      "answers": [
+        "22",
+        "Dvadeset i dva",
+        "Dvadeset dva",
+        "XXII",
+        "Twenty two",
+        "Tventi tu",
+        "Tventi tvu"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-513787e3",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "Film",
+      "question": "Kako se zove čuveni špijun s kodnim imenom 007?",
+      "answers": [
+        "James Bond",
+        "Džems Bond",
+        "Bond"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-4482109f",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "FloraFauna",
+      "question": "Kako se zove znanost koja proučava pelud?",
+      "answers": [
+        "Palinologija"
+      ],
+      "image": null,
+      "rarity": "golden"
+    },
+    {
+      "id": "daily-cac47989",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Koja je država, uz Nizozemsku, bila domaćin Europskog nogometnog prvenstva 2000.g.?",
+      "answers": [
+        "Belgija",
+        "Belgium",
+        "Beldžum",
+        "Belđum",
+        "Belgijanci",
+        "Belgijci",
+        "Belg",
+        "Bel"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c019105f",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Postoji samo jedna suverena država na svijetu koja na svom službenom grbu ima lik žabe. Uz nju su tu i dvije papige a riječ je o kojoj državi?",
+      "answers": [
+        "Dominika",
+        "Dominica",
+        "Dominiki",
+        "Dominici",
+        "Dominike",
+        "Dominice"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-52834499",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Koliko se teniskih loptica nalazi na službenom logotipu Wimbledona?",
+      "answers": [
+        "1",
+        "Jedna",
+        "Jedan",
+        "One",
+        "Von",
+        "I"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-31b3bf74",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Kako se naziva najveća vrsta slanog vodenog prostranstva na Zemlji?",
+      "answers": [
+        "Ocean",
+        "Okean",
+        "Ošen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c31e36bf",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Koja se nijansa ljubičaste boje kroz povijest nazivala kraljevskom bojom zbog svoje rijetkosti, mukotrpnog procesa dobivanja te skupocjenosti?",
+      "answers": [
+        "Purpurna",
+        "Purpur",
+        "Purpurs"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-24e00e06",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Nakon finala showa 'Ja imam talenat!' 2012. godine, Srbiju je na Eurosongu 2015.g. pjesmom 'Beauty Never Lies' predstavljala koja pjevačica snažnog glasa?",
+      "answers": [
+        "Bojana Stamenov",
+        "Stamenov"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c43b1cb4",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Ostalo",
+      "question": "Kako se naziva sustav u kojem država posjeduje sredstva za proizvodnju, a cilj je društvena jednakost?",
+      "answers": [
+        "Socijalizam"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-75c61f99",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AntickiRim",
+      "question": "Od kojeg je kemijskog elementa primarno bio kovan rimski novac Sestercij?",
+      "answers": [
+        "Bakra",
+        "Cu",
+        "Bakar",
+        "Copper",
+        "Koper",
+        "Cuprum"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-0787855a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Kako se zove Nintendova prijenosna igraća konzola iz 1989.g. koja je postala veliki svjetski hit, između ostalog zahvaljujući Tetrisu?",
+      "answers": [
+        "Game Boy",
+        "Gameboy",
+        "Gejm Boj",
+        "Gejmboj"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-ddf9bf30",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Kako se zove jedna od najpoznatijih mapa iz Counter-Strike videoigre, smještena u pustinjskom okruženju i prepoznatljiva po dvama bombsiteovima A i B?",
+      "answers": [
+        "Dust II",
+        "Dust 2",
+        "de dust2",
+        "Dust",
+        "Dast",
+        "Prašina",
+        "Prašinska"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-3288cd6c",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "Koji je poznati gazirani napitak s okusom limuna i limete, predstavljen 1929. godine, nekoć u svom sastavu sadržavao litijev citrat, kemijski spoj koji se koristio i za stabilizaciju raspoloženja?",
+      "answers": [
+        "7UP",
+        "Seven Up",
+        "Sevn Ap",
+        "7ap",
+        "7 up",
+        "7 ap"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-36b732aa",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AntickiRim",
+      "question": "Koji je antički grad na Siciliji pod rimsku vlast pao 211.g. pr. Kr.?",
+      "answers": [
+        "Sirakuza",
+        "Syracuse"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-5e420ce3",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Koja azijska pustinja zauzima nekih 70% površine Turkmenistana?",
+      "answers": [
+        "Karakum",
+        "Kara Kum",
+        "Garagum",
+        "Gara Gum"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-a2385366",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Ostalo",
+      "question": "Kako se zove sveta knjiga Judaizma koja obuhvaća Petoknjižje?",
+      "answers": [
+        "Tora",
+        "Torah"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-d2f168b6",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "FloraFauna",
+      "question": "Kako zovemo vrstu vivarija koja oponaša vodena staništa uz rubove rijeka, potoka ili jezera?",
+      "answers": [
+        "Riparij",
+        "Riparium"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-ca876d8a",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "Glazba",
+      "question": "Jedan od najvećih klupskih hitova 2010. godine u cijelom svom tekstu sadrži samo dvije riječi, koje zapravo čine ime i prezime jedne od najvećih živućih holivudskih i glazbenih diva. Kojoj je to slavnoj umjetnici DJ dvojac Duck Sauce posvetio ovu zaraznu klupsku himnu?",
+      "answers": [
+        "Barbari Streisand",
+        "Barbara Streisand",
+        "Barbari Strejsend",
+        "Streisand",
+        "Strejsend",
+        "Barbri"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-172bb3da",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "U knjizi Kraljević i Prosjak, Tom Canty je bio tko?",
+      "answers": [
+        "Prosjak",
+        "Prosijak",
+        "Prosjačić",
+        "Prosac",
+        "Pauper",
+        "Poper",
+        "Paper"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-115a2a79",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "Koji je poznati francuski brend senfa nekoć bio službeni dobavljač francuskog kraljevskog dvora Luja XV.?",
+      "answers": [
+        "Maille",
+        "Maile",
+        "Mail",
+        "Mejle",
+        "Meil"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-3633de0f",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koja je američka pjevačica i glumica zelenom Versace haljinom na Grammyjima 2000.g. izazvala toliku potragu za fotografijama da je događaj poslužio kao poticaj za Google Images?",
+      "answers": [
+        "Jennifer Lopez",
+        "Dženifer Lopez",
+        "Lopez",
+        "J Lo",
+        "Džej Lo"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-e4289e15",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Glazba",
+      "question": "Prije nego je osnovao Foo Fighters, Dave Grohl je bio bubnjar u kojoj grupi?",
+      "answers": [
+        "Nirvani",
+        "Nirvana"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-35318813",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Dres sa brojem 10 su u AS Romi umirovili u čast kojoj legendi tog kluba?",
+      "answers": [
+        "Francescu Tottiju",
+        "Francesco Totti",
+        "Tottiju",
+        "Totiju",
+        "Totti",
+        "Toti",
+        "Totijevoj",
+        "Tottijevoj",
+        "Tottis",
+        "Totis",
+        "Totijev",
+        "Tottijev",
+        "Totijevu",
+        "Tottijevu"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-037f2beb",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Najrasprostranjeniji spoj na Zemlji koji sadrži kisik nalazimo u kojoj tekućini?",
+      "answers": [
+        "Vodi",
+        "Voda",
+        "Water",
+        "Vater",
+        "H2O",
+        "Wasser",
+        "Vaser"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c6307d7a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Nadopunite upozorenje da vanjski sjaj može varati: 'Nije zlato sve što...'",
+      "answers": [
+        "Sja",
+        "Sija",
+        "Sjaji"
+      ],
+      "image": null
+    }
+  ]
+}

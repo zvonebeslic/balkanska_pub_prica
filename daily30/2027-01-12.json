@@ -1,0 +1,436 @@
+{
+  "version": 2,
+  "date": "2027-01-12",
+  "generatedAt": "2026-12-01T10:42:29.672Z",
+  "questionCount": 30,
+  "sourceFileCount": 17,
+  "selectionPolicy": "unique-in-month-and-not-used-in-previous-month",
+  "questions": [
+    {
+      "id": "daily-b66fff2f",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Glazba",
+      "question": "Truveri su sjevernjačka verzija kojih južnjačkih pjesnika-glazbenika iz srednjovjekovne francuske?",
+      "answers": [
+        "Trubadura",
+        "Trubaduri"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-d8678b8a",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Film",
+      "question": "Koji je film 1929. prvi osvojio Oscara za najbolji film?",
+      "answers": [
+        "Krila",
+        "Wings",
+        "Vings"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-f59d4323",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Koja slavna etapna biciklistička utrka tradicionalno završava u Parizu?",
+      "answers": [
+        "Tour de France",
+        "Tur de Frans",
+        "Tur de Franc"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-cba9420e",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "U čemu se nalazi nogometaš kojem se dodaje lopta dok je na protivničkoj polovici iza najzadnjeg braniča?",
+      "answers": [
+        "Zaleđu",
+        "Ofsajdu",
+        "Offside",
+        "Off side",
+        "Of sajdu",
+        "Offsideu",
+        "Off sideu",
+        "Zaleđe",
+        "Ofsajd"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-6c70a61d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Koja je međunarodna mjerna jedinica ime dobila po Charles Augustinu de Coulombu?",
+      "answers": [
+        "Kulon",
+        "Coulon",
+        "Culon",
+        "Koulon",
+        "Coulomb",
+        "Kulomb",
+        "Koulomb"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-13e92384",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "FloraFauna",
+      "question": "Za koju mačku se kaže da je 'kralj životinja'?",
+      "answers": [
+        "Lava",
+        "Lav",
+        "Lion",
+        "Lajon"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-d0ba893a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Koja je najveća makedonska rijeka?",
+      "answers": [
+        "Vardar"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-63b007eb",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "U seriji od koliko romana je C. S. Lewis napisao Kronike iz Narnije?",
+      "answers": [
+        "7",
+        "Seven",
+        "Sedam",
+        "VII"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-22ae4b38",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Peta Solvayeva konferencija iz 1927.g., okupila je čak 29 svjetskih znanstvenika da raspravljaju o protonima i neutronima. Od njih 29, čak je 17 već bilo, ili su kasnije postali nobelovci, a među tih 29 bila je i jedna žena. Tko je ona?",
+      "answers": [
+        "Marie Curie",
+        "Mari Kiri",
+        "Curie",
+        "Kiri",
+        "Kjuri",
+        "Curi",
+        "Maria Curie"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-63578acc",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koja je američka supermanekenka prepoznatljiva po madežu iznad usne 1992.g. u traper hlačicama i bijeloj majici snimila jednu od najpoznatijih reklama za Pepsi?",
+      "answers": [
+        "Cindy Crawford",
+        "Sindi Krovford",
+        "Sindi Kravford",
+        "Crawford",
+        "Kravford",
+        "Krovford"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-a475520a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "U kojem se zviježđu nalaze Plejade, zvjezdani skup koji je nadahnuo Subaruovo ime i znak?",
+      "answers": [
+        "Bik",
+        "Biku",
+        "Bull",
+        "Bul",
+        "Bulls",
+        "Buls",
+        "Bika"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-71bed615",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Ostalo",
+      "question": "Kako se zove pojam iz ekonomije koji opisuje opći rast cijena u gospodarstvu?",
+      "answers": [
+        "Inflacija"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c2209ceb",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Prema legendi, u kojem je kineskom budističkom samostanu redovnik Bodhidharma prije otprilike 1500 godina uveo tjelesne vježbe iz kojih se kasnije razvila slavna tradicija borilačkih vještina?",
+      "answers": [
+        "Shaolin",
+        "Šaolin"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c84e2387",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "AntickiRim",
+      "question": "Tko je bio na čelu galske vojske kada su 390.g. provalili i opljačkali Rim?",
+      "answers": [
+        "Bren",
+        "Brennus"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-78b6711d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Uzvik koji danas koristimo kada pronađemo rješenje problema, prema legendi je izgovorio antički znanstvenik Arhimed nakon otkrića povezanog s uzgonom, a on glasi kako?",
+      "answers": [
+        "Eureka",
+        "Jurika",
+        "Hurika",
+        "Heureka"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-1cd6b2b5",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Kako nazivamo veliku svjetsku gospodarsku krizu koja je započela nakon burzovnog sloma 1929.g. i obilježila velik dio 1930-ih?",
+      "answers": [
+        "Velika depresija",
+        "Great Depression",
+        "Grejt Deprešn",
+        "Velika gospodarska kriza"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-bfacc738",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Sa kojim otokom Trinidad tvori suvremenu državu?",
+      "answers": [
+        "Tobago",
+        "Tobagom",
+        "Tobagos"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-46d4f3de",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Nogometni stadion kojeg se kluba nalazi najbliže vodi Bospora",
+      "answers": [
+        "Besiktasa",
+        "Besiktas",
+        "Bešiktaša",
+        "Bešiktaš"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-a3512ea8",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Koji je, tada budući američki predsjednik, bio ranjen u bitci kod South Mountaina 1862.g.?",
+      "answers": [
+        "Rutherford Birchard Hayes",
+        "Hayes",
+        "Heiz",
+        "Hajes",
+        "Hejz",
+        "Hajz"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-143fe228",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Glazba",
+      "question": "Koji je glazbenik imenima svojih albuma dao znakove zbrajanja, množenja, dijeljenja i jednakosti?",
+      "answers": [
+        "Ed Sheeran",
+        "Ed Šeran",
+        "Sheeran",
+        "Šeran",
+        "Edward Christopher Sheeran"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-0d227b7f",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Koja se životinja spominje u poznatoj frazi PUBG-ja koja se prikazuje igraču ili ekipi nakon pobjede u meču?",
+      "answers": [
+        "Kokoš",
+        "Koka",
+        "Chicken",
+        "Čiken",
+        "Kokošurina"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-0b3aea67",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "S kojim je kršćanskim blagdanom povezan naziv, kojim se u svijetu videoigara označava skrivena poruka, predmet, šala ili druga tajna koju su autori sakrili u igru?",
+      "answers": [
+        "Uskrs",
+        "Uskrom",
+        "Vazam",
+        "Vazamom",
+        "Vaskrs",
+        "Vaskrsom",
+        "Easter",
+        "Ister",
+        "Easters",
+        "Isters"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-c637466c",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Povijest",
+      "question": "Antun Mihanović je za boravka u Americi pokušao 'prokrčiti put u američku trgovinu jednom od najplemenitijih i najvažnijih proizvoda'. O kojem je napitku riječ?",
+      "answers": [
+        "Vinu",
+        "Vino"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-a6f5ac67",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Ostalo",
+      "question": "Kako se naziva stanje organizma uslijed gubitka tekućine i elektrolita zbog znojenja i nedostatka vode?",
+      "answers": [
+        "Dehidracija",
+        "Dehidriranost",
+        "Dehydration",
+        "Dehidrejšn"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-8c74d596",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Koji je engleski moreplovac, prirodoslovac i nekadašnji bukanir postao prva poznata osoba koja je tri puta oplovila svijet?",
+      "answers": [
+        "William Dampier",
+        "Vilijam Dampir",
+        "Dampier",
+        "Dampir"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-dea3e771",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Koja je reprezentacija u svom prvom olimpijskom nastupu nakon osamostaljenja stigla do finala Barcelone 1992.g. gdje je igrala protiv američkog Dream Teama?",
+      "answers": [
+        "Hrvatska",
+        "Hrvati",
+        "Croatia",
+        "Kroatia",
+        "Kroacija",
+        "Kroatien",
+        "Kro",
+        "Hrv",
+        "Cro"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-1a42f624",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "Film",
+      "question": "Koji je glumac utjelovio Jokera u filmu 'Vitez tame'?",
+      "answers": [
+        "Heath Ledger",
+        "Hit Ledžer",
+        "Ledger",
+        "Ledžer"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-66d56e18",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Kada bi se 3. predsjednik SAD-a, prezimena Jefferson, potpisao samo inicijalima, dobili bi koja slova?",
+      "answers": [
+        "TJ"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-0f59ded7",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "FloraFauna",
+      "question": "Koji sladak, ali i zdrav proizvod dobivamo od pčela?",
+      "answers": [
+        "Med"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-334457fb",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Prijam je imao mnogo sinova, ali jedan je bio najveći zaštitnik Troje, sposoban zaustaviti čak i najbolje grčke ratnike. Koji je trojanski junak na svojim ramenima nosio sudbinu cijeloga grada?",
+      "answers": [
+        "Hektor",
+        "Hector"
+      ],
+      "image": null
+    }
+  ]
+}

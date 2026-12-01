@@ -1,0 +1,449 @@
+{
+  "version": 2,
+  "date": "2027-01-29",
+  "generatedAt": "2026-12-01T10:42:29.672Z",
+  "questionCount": 30,
+  "sourceFileCount": 17,
+  "selectionPolicy": "unique-in-month-and-not-used-in-previous-month",
+  "questions": [
+    {
+      "id": "daily-6268c01b",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "FloraFauna",
+      "question": "Koji je najveći sisavac na Zemlji?",
+      "answers": [
+        "Plavi kit",
+        "kit",
+        "Blue whale",
+        "Plavetni Kit",
+        "Blu Vejl"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-574098ff",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Koju kraticu ima međunarodna organizacija koja upravlja svjetskim rukometom i organizira svjetska prvenstva?",
+      "answers": [
+        "IHF",
+        "I ha ef",
+        "Ihaef"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-52e37521",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "AntickiRim",
+      "question": "Koji su naziv stari Kinezi koristili za antički Rim?",
+      "answers": [
+        "Daqin",
+        "Dakin"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-5a76fa44",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Film",
+      "question": "Tko glumi Jordana Belforta u filmu 'Vuk s Wall Streeta' (The Wolf of Wall Street)?",
+      "answers": [
+        "Leonardo DiCaprio",
+        "Leonardo Dikaprio",
+        "DiCaprio",
+        "Dikaprio",
+        "Leonardo Wilhelm DiCaprio"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-b8d33ba2",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Koja je država, iako je prije 1. svjetskog rata pripadala Trojnom savezu s Njemačkom i Austro-Ugarskom, 1915.g. promijenila stranu i objavila rat Austro-Ugarskoj?",
+      "answers": [
+        "Italija",
+        "Italy",
+        "Itali",
+        "It",
+        "Ita",
+        "Talijani",
+        "Talians",
+        "Talijanska",
+        "Italijanska",
+        "Italije"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7d0a741a",
+      "type": "blitz",
+      "difficulty": 2,
+      "topic": "Sport",
+      "question": "Koja država je osvojila Svjetsko prvenstvo u nogometu 2018. godine?",
+      "answers": [
+        "Francuska",
+        "France"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-77ebe0b7",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Koji je francuski gusar navodno bacio kriptogram među gomilu ljudi neposredno prije pogubljenja i izazvao okupljene da pronađu njegovo blago, stvarajući jednu od najtrajnijih legendi o zakopanom gusarskom bogatstvu?",
+      "answers": [
+        "La Buse",
+        "La Bouche",
+        "La Bus",
+        "La Buše",
+        "Olivier Levasseur",
+        "Olivie Levaser",
+        "Levasseur",
+        "Levaser"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-89354286",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Glazba",
+      "question": "Koji glazbeni instrument u kristalnom izadnju šalje Claude Laurent, Jamesu Madisonu za njegov drugi mandat predsjednika SAD-a?",
+      "answers": [
+        "Flautu",
+        "Flauta"
+      ],
+      "image": null,
+      "rarity": "golden"
+    },
+    {
+      "id": "daily-fa8e7720",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koja je pjevačica tijekom poluvremena Super Bowla 2015.g. nastupila uz dva plesača u kostimima morskih pasa, od kojih je nespretni Left Shark postao internetska zvijezda?",
+      "answers": [
+        "Katy Perry",
+        "Kejti Peri",
+        "Perry",
+        "Peri"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-e32d2abc",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Koji je poznati Nintendov dizajner osmislio likove Donkey Konga i Super Marija kao JumpMana te režirao originalnu igru Donkey Kong iz 1981.g.?",
+      "answers": [
+        "Shigeru Miyamoto",
+        "Šigeru Mijamoto",
+        "Miyamoto",
+        "Mijamoto"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-f2dc0bde",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Znanost",
+      "question": "Kako se zove druga faza stanične diobe, koja slijedi nakon mitoze",
+      "answers": [
+        "Citokineza"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-84b5589d",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Ostalo",
+      "question": "Kako se zove najveća burza dionica po tržišnoj kapitalizaciji u SAD-u smještena u New Yorku?",
+      "answers": [
+        "NYSE",
+        "New York Stock Exchange",
+        "Nju Jork Stok Eksčendž"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-1cee980d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Koji je finsko-švedski istraživač brodom Vega između 1878. i 1879.g. prvi uspješno preplovio cijeli Sjeveroistočni prolaz uz sjevernu obalu Euroazije?",
+      "answers": [
+        "Adolf Erik Nordenskiöld",
+        "Adolf Erik Nordenskiold",
+        "Nordenskiöld",
+        "Nordenskiold",
+        "Nordenskjold"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-458f2c3f",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "Glazba",
+      "question": "Tko je pjevačica pjesme 'Hips Don't Lie'?",
+      "answers": [
+        "Shakira",
+        "Šakira",
+        "Shakira Isabel Mebarak Ripoll"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-09445ac2",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Iz kojeg je hrvatskog grada studio Croteam, tvorac serijala videoigara Serious Sam?",
+      "answers": [
+        "Zagreb",
+        "Zg",
+        "Zga",
+        "Zagreba"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-16710a8c",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "Koji fiktivni šegrt ostavlja pismo majstoru da odlazi u svijet razgaziti čizmice i da će mu ih vratiti kada više nebudu tijesne?",
+      "answers": [
+        "Šegrt Hlapić",
+        "Hlapić"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-4510941c",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "U klasičnom slikarstvu, koju boju dobijemo miješanjem crvene i plave?",
+      "answers": [
+        "Ljubičastu",
+        "Ljubičasta",
+        "Purple",
+        "Violet",
+        "Purpl",
+        "Vajolet"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-54583ca4",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Koji je nogometni trener vodio Borussiju Dortmund od 2008.g. do 2015.g.?",
+      "answers": [
+        "Jurgen Klopp",
+        "Jurgen Klop",
+        "Klopp",
+        "Klop"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-e919781e",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "AntickiRim",
+      "question": "Vojnici kojeg budućeg rimskog cara s vlasti uklanjaju cara Vitelija?",
+      "answers": [
+        "Vespazijana",
+        "Vespazijan",
+        "Vespasianus",
+        "Vespazijanus"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-6b008ad7",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "FloraFauna",
+      "question": "Biljke koje se oprašuju uz pomoć insekata nazivamo kako?",
+      "answers": [
+        "Entomofilne biljke",
+        "Entomofilne"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2cf6ca76",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Film",
+      "question": "Koji je prvi dugometražni film u povijesti, koji je potpuno napravljen CGI tehnikom?",
+      "answers": [
+        "Priča o igračkama",
+        "Toy Story",
+        "Toj Stori"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-dd71ee8c",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "Snjeguljica i Trnoružica poznate su bajke koje su zapisala koja braća?",
+      "answers": [
+        "Grimm",
+        "Grim"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7c0fe681",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Kruna sv. Stjepana se nalazi na grbu koje europske države?",
+      "answers": [
+        "Mađarske",
+        "Mađarska",
+        "Hungary",
+        "Hangari",
+        "Hungari",
+        "Hangary",
+        "Madžarske",
+        "Madžarska"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-14077d4a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Što se, prema poslovici, poznaje po jutru?",
+      "answers": [
+        "Dan",
+        "Day",
+        "Dej"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-3df1b62b",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Koja se njemačka manekenka na svojoj zabavi za Noć vještica 2022.g. pojavila kao golemi crv, gotovo potpuno skrivena u zahtjevnom kostimu?",
+      "answers": [
+        "Heidi Klum",
+        "Hejdi Klum",
+        "Klum",
+        "Heidi",
+        "Hejdi"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-874e5e0a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "U kojoj je europskoj državi nastala IKEA, čiji plavo-žuti vizualni identitet podsjeća na boje zastave te države?",
+      "answers": [
+        "Švedskoj",
+        "Švedska",
+        "Sweden",
+        "Swedens",
+        "Sviden",
+        "Svidens",
+        "Swe",
+        "Šve",
+        "Sverige",
+        "Sverig"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-5c1fca9b",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Kako se zovu navijači FK Sarajeva?",
+      "answers": [
+        "Horde Zla",
+        "Horda Zla"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2a5b642b",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "Koji se naziv koristi za skupinu drevnih božanstava sumerske i kasnije akadskobabilonske mitologije, koja su u moderno doba česta tema pseudoznanstvenih teorija o izvanzemaljcima?",
+      "answers": [
+        "Anunnaki",
+        "Anunaki",
+        "Anunakiji",
+        "Anunnakiji",
+        "Anunakis",
+        "Anunnakis",
+        "Anuna",
+        "Anunaku",
+        "Anunnaku",
+        "Ananaki",
+        "Anannaki",
+        "Dananuna",
+        "Danunana",
+        "Danunakena"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-344f0d95",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Otoci Njazidja, Moheli i Anjouan tvore koju afričku državu?",
+      "answers": [
+        "Komore",
+        "Komori",
+        "Comores",
+        "Comori",
+        "Comore"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7a646044",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Koje ime nosi službeno odmaralište američkog predsjednika, a nalazi se u saveznoj državi Maryland?",
+      "answers": [
+        "Camp David",
+        "Kamp Dejvid",
+        "Dejvid",
+        "David",
+        "Naval Support Facility Thurmont",
+        "Thurmont",
+        "Turmont"
+      ],
+      "image": null
+    }
+  ]
+}

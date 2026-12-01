@@ -1,0 +1,436 @@
+{
+  "version": 2,
+  "date": "2027-01-13",
+  "generatedAt": "2026-12-01T10:42:29.672Z",
+  "questionCount": 30,
+  "sourceFileCount": 17,
+  "selectionPolicy": "unique-in-month-and-not-used-in-previous-month",
+  "questions": [
+    {
+      "id": "daily-e586323c",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Glazba",
+      "question": "Koji je pjevač grčko-ciparskog podrijetla bio u bendu Wham!?",
+      "answers": [
+        "George Michael",
+        "Džordž Majkl",
+        "Michael",
+        "Majkl",
+        "Georgios Kyriacos Panayiotou"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-8eee5e82",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Ostalo",
+      "question": "Kako se zove sveti grad budizma u kojem je Buda navodno doživio prosvjetljenje?",
+      "answers": [
+        "Bodh Gaya",
+        "Bodhgaya",
+        "Bodigaja",
+        "Bodi Gaja"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-226993b4",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "Po kojem je fiktivnom književnom liku najviše ostao upamćen pisac James Matthew Barrie?",
+      "answers": [
+        "Petru Panu",
+        "Petar Pan",
+        "Peter Pan",
+        "Piteru Panu",
+        "Piter Pan",
+        "Piters Pan",
+        "Piter Pans",
+        "Panu",
+        "Pan",
+        "Pans",
+        "Pens",
+        "Pen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-21a30035",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "FloraFauna",
+      "question": "Četiri plemenite kineske biljke su: Bambus, Orhideja, Šljiva i koja još biljka koja cvjeta u jesen?",
+      "answers": [
+        "Krizantema"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-236d2086",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Koja je francuska automobilska marka 1955.g. predstavila futuristički model DS, koji se proslavio hidropneumatskim ovjesom i čije se ime na francuskom izgovara poput riječi 'božica'?",
+      "answers": [
+        "Citroen",
+        "Citrojen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-8fda4376",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Iz koje je temeljne prirodne znanosti britansko - Novozelandski znanstvenik Ernest Rutherford dobio Nobelovu nagradu?",
+      "answers": [
+        "Kemije",
+        "Kemija",
+        "Chemistry",
+        "Kemistry"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-6044955d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Koji je američki borac za građanska prava 1963.g. ispred Lincolnova memorijala održao govor koji je u povijest ušao po riječima 'I have a dream'?",
+      "answers": [
+        "Martin Luther King Jr.",
+        "Martin Luther King",
+        "Martin Luter King",
+        "Luther King",
+        "Luter King",
+        "King"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-53ee3793",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "AntickiRim",
+      "question": "Koji je vojskovođa i kralj Alba Longe bio pogubljen (trganjem na komade potezanjem konja) od strane rimskog kralja Tula Hostilija zbog izdaje na bojištu?",
+      "answers": [
+        "Mecije Fufecije",
+        "Metije Fufecije",
+        "Mettius Fufetius",
+        "Metius Fufecius"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2d55a939",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Kako se u Formuli 1 naziva zaustavljanje u boksu radi promjene guma ili drugih zahvata?",
+      "answers": [
+        "Pit stop",
+        "Box",
+        "Boks"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-de93bd2f",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "Književnost",
+      "question": "Likove iz koje društvene igre Alisa susreće u svojoj drugoj pustolovini, iza ogledala?",
+      "answers": [
+        "Šaha",
+        "Šah",
+        "Chess",
+        "Čes",
+        "Ces"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2ff389c8",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Ostalo",
+      "question": "Kako se naziva aparatić koji mjeri broj otkucaja srca, često korišten u sportu?",
+      "answers": [
+        "Pulsmetar"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7831fa06",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Brendovi",
+      "question": "Prije nego što su ga proslavile plastične kockice, LEGO je proizvodio igračke od kojeg prirodnog materijala?",
+      "answers": [
+        "Drva",
+        "Drveta",
+        "Drveća",
+        "Wood",
+        "Woods",
+        "Vud",
+        "Vuds",
+        "Vod",
+        "Vods"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-2f7bef5d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Koji je nogometni trener osvojio čak 5 naslova Lige Prvaka, najviše od svih trenera u povijesti a to mu je pošlo za rukom 3 puta sa Real Madridom te 2 puta sa Milanom?",
+      "answers": [
+        "Carlo Ancelotti",
+        "Karlo Anćeloti",
+        "Ancelotti",
+        "Anćeloti"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-15e948e5",
+      "type": "blitz",
+      "difficulty": 1,
+      "topic": "svastara",
+      "question": "Kako se naziva fobija koja kod osobe izaziva intenzivan strah od kupanja, tuširanja ili pranja?",
+      "answers": [
+        "Ablutofobija",
+        "Ablutophobia",
+        "Ablutofoubija"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-40b719ef",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Film",
+      "question": "Kako se zove zlikovac koji u Bondovu filmu 'Za smrt nema vremena' (No Time to Die) koristi nanorobote kao biološko oružje?",
+      "answers": [
+        "Lyutsifer Safin",
+        "Safin",
+        "Lucifer Safin"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-17268790",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Sport",
+      "question": "Koji je hrvatski gimnastičar osvojio olimpijsko srebro na konju s hvataljkama u Pekingu 2008.g.?",
+      "answers": [
+        "Filip Ude",
+        "Ude"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-640c487d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Moreplovci",
+      "question": "Kako se zvao prvi potkralj Nove Španjolske koji je 1540.g. poslao Francisca Vázqueza de Coronada na područje današnjeg jugozapada SAD-a u potragu za legendarnim Sedam gradova Cíbole?",
+      "answers": [
+        "Antonio de Mendoza",
+        "Antonio Mendoza",
+        "Mendoza",
+        "Mendosa"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-d5c7b06f",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "U kojem zaljevu, Benin ima izlaz na Atlantski ocean?",
+      "answers": [
+        "Gvinejskom",
+        "Gvinejski",
+        "Guinea",
+        "Gvineja"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-7d48d33b",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Gaming",
+      "question": "Kako se zove sarkastična umjetna inteligencija koja upravlja Aperture Science laboratorijem i predstavlja glavnog antagonista prve igre Portal?",
+      "answers": [
+        "Glados"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-67079658",
+      "type": "blitz",
+      "difficulty": 5,
+      "topic": "FloraFauna",
+      "question": "Kako nazivamo biološki fenomen gdje jedna biljka negativno utječe na drugu, oslobađanjem kemijskih spojeva ili biokemikalija?",
+      "answers": [
+        "Alelopatija"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-b3b2149d",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Tijekom snimanja u Južnoj Africi doživio je otmicu iz koje je naposljetku pušten britanski glumac koji će poslije postati poznat kao Sherlock Holmes i Doctor Strange, a zove se kako?",
+      "answers": [
+        "Benedict Cumberbatch",
+        "Benedikt Kumberbač",
+        "Cumberbatch",
+        "Kumberbatč",
+        "Kumberbač"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-81b30e22",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "Glazba",
+      "question": "Tko pjeva pjesmu 'Wonderwall' iz 1995.?",
+      "answers": [
+        "Oasis",
+        "Oejsis",
+        "Oazis"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-3a856894",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Showbiz",
+      "question": "Pod kojim je nadimkom Gabrielle Chanel od pjevanja u kavani stigla do statusa modne ikone, ostavivši ga i u nazivu jedne od najpoznatijih luksuznih kuća?",
+      "answers": [
+        "Coco Chanel",
+        "Koko Šanel",
+        "Chanel",
+        "Šanel",
+        "Coco",
+        "Koko"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-69829929",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Zemljopis",
+      "question": "Kada napišemo 'China', svima nam na pamet prvo dođe Kina, ali ovaj put tražimo jedan mali grad tog imena, koji se nalazi u sklopu otočja Amami, koje pripada kojoj državi?",
+      "answers": [
+        "Japanu",
+        "Japan",
+        "Japanese",
+        "Džapanis",
+        "Džepen"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-465d1dec",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Nogomet",
+      "question": "Koje ime dijele jedan legendarni brazilski nogometaš iz prve polovice 20-og stoljeća te jedan legendarni kralj Sparte?",
+      "answers": [
+        "Leonidas",
+        "Leonida"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-ff3a4bc5",
+      "type": "blitz",
+      "difficulty": 4,
+      "topic": "AntickiRim",
+      "question": "Koji rimski car je svojeg konja želio proglasiti konzulom?",
+      "answers": [
+        "Kaligula",
+        "Caligula",
+        "Gaius Caesar Augustus Germanicus",
+        "Gaj Julije Cezar Germanik"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-43fcc9fc",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "AmerickiPredsjednici",
+      "question": "Kada bi se 2. predsjednik SAD-a, prezimena Adams, potpisao samo inicijalima, dobili bi koja slova?",
+      "answers": [
+        "JA"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-16bac3f3",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Znanost",
+      "question": "Koje ime dijele najsmrtonosniji planinski vrh na svijetu i druga misija NASA-inog svemirskog teleskopa Kepler?",
+      "answers": [
+        "K2",
+        "Ka2",
+        "K 2",
+        "Ka dva",
+        "Ka 2",
+        "KII",
+        "K II",
+        "Ka II",
+        "Ka2",
+        "Kadva",
+        "KaII"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-fceb6383",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "Povijest",
+      "question": "U kojem je gradu 1915.g. sklopljen tajni sporazum kojim su sile Antante Italiji obećale teritorijalne dobitke ako uđe u rat protiv Austro-Ugarske?",
+      "answers": [
+        "Londonu",
+        "London"
+      ],
+      "image": null
+    },
+    {
+      "id": "daily-4bbfff7a",
+      "type": "blitz",
+      "difficulty": 3,
+      "topic": "MisliIzrekeCitati",
+      "question": "Koji je američki predsjednik tijekom Velike depresije u inauguracijskom govoru 1933.g. poručio da je 'jedino čega se moramo bojati sam strah'?",
+      "answers": [
+        "Franklin D. Roosevelt",
+        "FDR",
+        "Frenklin D. Ruzvelt",
+        "Franklin Delano Roosevelt",
+        "Frenklin Delano Ruzvelt",
+        "Delano Roosevelt",
+        "Delano Ruzvelt",
+        "Roosevelt",
+        "Ruzvelt"
+      ],
+      "image": null
+    }
+  ]
+}
