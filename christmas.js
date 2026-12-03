@@ -3,6 +3,16 @@
 "use strict";
 const CHRISTMAS_ENABLED=true;
 if(!CHRISTMAS_ENABLED)return;
+// Svi stilovi su ovdje: HTML treba samo jedan script tag.
+const CHRISTMAS_CSS="/* KvizToGo blagdanski ukrasi */\n.kz-xmas-snow,.kz-xmas-snow *,.kz-xmas-header,.kz-xmas-header *,.kz-xmas-logo-snow{pointer-events:none!important;user-select:none!important}\n.kz-xmas-snow{position:fixed;inset:0;z-index:1100;overflow:hidden;contain:layout paint style;opacity:.8}\n.kz-xmas-snow{inset:0 auto auto 0;width:100%;height:100vh;height:100lvh;opacity:1}\n.kz-xmas-snow-layer{position:absolute;inset:0 0 auto;height:200%;background-repeat:repeat-y;background-size:100% 50%;opacity:.8;will-change:transform;animation:kz-xmas-layer-fall var(--snow-duration) linear var(--snow-delay) infinite;transform:translate3d(0,-50%,0)}\n@keyframes kz-xmas-layer-fall{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}\n.kz-xmas-static-header,.kz-xmas-logo-anchor{position:relative}\n.kz-xmas-header{position:absolute;z-index:2;inset:auto 0 0;height:0;overflow:visible}\n.kz-xmas-wire{position:absolute;height:2px;left:0;right:0;top:-2px;background:linear-gradient(90deg,#23472e,#395c80,#23472e);opacity:.9}\n.kz-xmas-bulbs{position:absolute;display:flex;justify-content:space-around;align-items:flex-start;left:0;right:0;top:-1px}\n.kz-xmas-bulb{position:relative;width:7px;height:10px;flex:0 0 7px;border-radius:45% 45% 55% 55%;background:var(--lamp);box-shadow:0 0 7px var(--lamp),0 0 12px var(--lamp);animation:kz-xmas-twinkle 3.2s ease-in-out var(--delay) infinite}\n.kz-xmas-bulb::before{content:\"\";position:absolute;width:5px;height:3px;left:1px;top:-2px;border-radius:1px;background:#85929b}\n@keyframes kz-xmas-twinkle{0%,100%{opacity:.65}50%{opacity:1}}\n.kz-xmas-bauble{position:absolute;left:var(--x);top:0;width:17px;height:17px;margin-top:var(--hang);border-radius:50%;border:1px solid rgba(255,255,255,.24);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9),transparent 29%),linear-gradient(145deg,var(--lamp),#0b1220);box-shadow:0 2px 8px rgba(0,0,0,.35)}\n.kz-xmas-bauble::before{content:\"\";position:absolute;width:1px;height:var(--hang);left:50%;bottom:100%;background:#b8c3d1}\n.kz-xmas-bauble::after{content:\"\";position:absolute;width:6px;height:4px;left:5px;top:-3px;background:#b8c3d1;border-radius:2px 2px 0 0}\n.kz-xmas-logo-snow{position:absolute;top:0;left:4%;right:4%;height:4px;border-radius:50% 65% 45% 40%;background:linear-gradient(90deg,transparent,#e9f5ff 12%,#fff 33%,transparent 42%,#eef6ff 49%,#fff 72%,transparent 82%);filter:drop-shadow(0 0 3px rgba(183,216,255,.65))}\nbody.quiz-playing .kz-xmas-snow-layer,body.keyboard-active .kz-xmas-snow-layer{opacity:.15}\nbody.quiz-playing .kz-xmas-bauble,body.keyboard-active .kz-xmas-bauble{display:none}\nbody.quiz-playing .kz-xmas-bulb,body.keyboard-active .kz-xmas-bulb{height:6px;opacity:.7;animation:none}\n@media(max-width:768px){.kz-xmas-bauble{width:13px;height:13px}.kz-xmas-bauble::after{left:3px}}\n@media(prefers-reduced-motion:reduce){.kz-xmas-snow{display:none}.kz-xmas-snow-layer{animation:none}.kz-xmas-bulb{animation:none;opacity:.9}}\n";
+function installChristmasStyles(){
+  if(document.getElementById("kz-xmas-style"))return;
+  const style=document.createElement("style");
+  style.id="kz-xmas-style";
+  style.textContent=CHRISTMAS_CSS;
+  document.head.appendChild(style);
+}
+
 const colors=["#2f80ff","#22c55e","#ef4444","#facc15"];
 const rand=(a,b)=>a+Math.random()*(b-a);
 function make(tag,cls,parent){const e=document.createElement(tag);e.className=cls;e.setAttribute("aria-hidden","true");parent.appendChild(e);return e}
@@ -64,6 +74,7 @@ function startRealisticSnow(){
 }
 function init(){
 if(!document.body||document.querySelector(".kz-xmas-snow"))return;
+installChristmasStyles();
 startRealisticSnow();
 const h=document.querySelector("header.site-header,.site-header,header.head,body > header");
 if(!h)return;
