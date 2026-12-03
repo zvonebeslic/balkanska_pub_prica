@@ -2880,8 +2880,10 @@ body.player-panel-open { overflow: hidden; }
     width: 100%;
     height: max(0px, calc(var(--visual-height, 100dvh) - var(--quiz-header-height, 64px) - var(--quiz-bottom-inset, 0px)));
     max-height: none;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     padding: 0.4rem max(0.4rem, env(safe-area-inset-right)) 0.75rem max(0.4rem, env(safe-area-inset-left));
     overflow-x: hidden;
     overflow-y: auto;
@@ -2891,6 +2893,58 @@ body.player-panel-open { overflow: hidden; }
       radial-gradient(circle at top left, rgba(47, 128, 255, 0.14), transparent 42%),
       radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.10), transparent 38%),
       #0b1220;
+  }
+
+  /* Kartice su jedna ispod druge, bez smanjivanja ili preklapanja. */
+  body.quiz-playing .quiz-main-grid > #quiz-card,
+  body.quiz-playing .quiz-main-grid > .sidebar-card {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  body.quiz-playing .quiz-main-grid > #quiz-card {
+    min-height: 0;
+    height: auto;
+    max-height: max(0px, calc(var(--visual-height, 100dvh) - var(--quiz-header-height, 64px) - var(--quiz-bottom-inset, 0px) - 1.15rem));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+  }
+  body.quiz-playing #quiz-card > * {
+    flex-shrink: 0;
+  }
+  body.quiz-playing #quiz-card .question-container {
+    flex: 0 1 auto;
+    min-height: 3em;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: auto;
+  }
+  body.quiz-playing #quiz-card .question-text {
+    font-size: calc(0.95rem - 1px);
+    overflow-wrap: anywhere;
+  }
+  body.quiz-playing #quiz-card .abc-answer-button {
+    font-size: calc(0.93rem - 1px);
+  }
+  body.quiz-playing #quiz-card #btn-start[data-quiz-state="running"] {
+    display: none;
+  }
+  body.quiz-playing #quiz-card .answer-input-row input {
+    min-width: 0;
+  }
+  body.quiz-playing .quiz-main-grid > .sidebar-card {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+  body.quiz-playing .quiz-main-grid > .sidebar-card .history-list {
+    flex: 0 0 auto;
+    max-height: none;
+    overflow: visible;
   }
 }
 
@@ -7513,9 +7567,13 @@ if (!supabaseClient) {
     if (!grid || !input || document.activeElement !== input) return;
     requestAnimationFrame(() => {
       if (!document.body.classList.contains("quiz-playing") || document.activeElement !== input) return;
-      const inputBottom = input.getBoundingClientRect().bottom;
-      const gridBottom = grid.getBoundingClientRect().bottom;
-      if (inputBottom > gridBottom - 8) grid.scrollTop += inputBottom - gridBottom + 8;
+      const card = document.getElementById("quiz-card");
+      if (card) {
+        const overflow = input.getBoundingClientRect().bottom - card.getBoundingClientRect().bottom + 8;
+        if (overflow > 0) card.scrollTop += overflow;
+      }
+      const overflow = input.getBoundingClientRect().bottom - grid.getBoundingClientRect().bottom + 8;
+      if (overflow > 0) grid.scrollTop += overflow;
     });
   }
 
@@ -9079,6 +9137,14 @@ if (!supabaseClient) {
       feedbackEl.classList.remove("correct", "incorrect");
     }
     renderAbcAnswerOptions(q);
+    if (isMobileQuizLayout() && document.body.classList.contains("quiz-playing")) {
+      const card = document.getElementById("quiz-card");
+      const grid = document.querySelector(".quiz-main-grid");
+      if (grid) grid.scrollTop = 0;
+      if (card) card.scrollTop = 0;
+      const questionContainer = card?.querySelector(".question-container");
+      if (questionContainer) questionContainer.scrollTop = 0;
+    }
   }
 
   function renderAbcAnswerOptions(question) {
