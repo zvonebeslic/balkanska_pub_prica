@@ -1,0 +1,22 @@
+/* KvizToGo blagdanski ukrasi */
+.kz-xmas-snow,.kz-xmas-snow *,.kz-xmas-header,.kz-xmas-header *,.kz-xmas-logo-snow{pointer-events:none!important;user-select:none!important}
+.kz-xmas-snow{position:fixed;inset:0;z-index:1100;overflow:hidden;contain:layout paint style;opacity:.8}
+.kz-xmas-flake{position:absolute;top:-22px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#f5f7fb;opacity:var(--alpha);box-shadow:0 0 5px rgba(183,216,255,.65);animation:kz-xmas-fall var(--duration) linear var(--delay) infinite}
+.kz-xmas-flake:nth-child(5n){background:transparent;width:auto;height:auto;box-shadow:none;color:#e5f0ff;font:normal var(--size)/1 system-ui,sans-serif}
+@keyframes kz-xmas-fall{0%{transform:translate3d(0,-18px,0) rotate(0deg)}50%{transform:translate3d(var(--sway),52vh,0) rotate(120deg)}100%{transform:translate3d(0,105vh,0) rotate(270deg)}}
+.kz-xmas-static-header,.kz-xmas-logo-anchor{position:relative}
+.kz-xmas-header{position:absolute;z-index:2;inset:auto 0 0;height:0;overflow:visible}
+.kz-xmas-wire{position:absolute;height:2px;left:0;right:0;top:-2px;background:linear-gradient(90deg,#23472e,#395c80,#23472e);opacity:.9}
+.kz-xmas-bulbs{position:absolute;display:flex;justify-content:space-around;align-items:flex-start;left:0;right:0;top:-1px}
+.kz-xmas-bulb{position:relative;width:7px;height:10px;flex:0 0 7px;border-radius:45% 45% 55% 55%;background:var(--lamp);box-shadow:0 0 7px var(--lamp),0 0 12px var(--lamp);animation:kz-xmas-twinkle 3.2s ease-in-out var(--delay) infinite}
+.kz-xmas-bulb::before{content:"";position:absolute;width:5px;height:3px;left:1px;top:-2px;border-radius:1px;background:#85929b}
+@keyframes kz-xmas-twinkle{0%,100%{opacity:.65}50%{opacity:1}}
+.kz-xmas-bauble{position:absolute;left:var(--x);top:0;width:17px;height:17px;margin-top:var(--hang);border-radius:50%;border:1px solid rgba(255,255,255,.24);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9),transparent 29%),linear-gradient(145deg,var(--lamp),#0b1220);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.kz-xmas-bauble::before{content:"";position:absolute;width:1px;height:var(--hang);left:50%;bottom:100%;background:#b8c3d1}
+.kz-xmas-bauble::after{content:"";position:absolute;width:6px;height:4px;left:5px;top:-3px;background:#b8c3d1;border-radius:2px 2px 0 0}
+.kz-xmas-logo-snow{position:absolute;top:0;left:4%;right:4%;height:4px;border-radius:50% 65% 45% 40%;background:linear-gradient(90deg,transparent,#e9f5ff 12%,#fff 33%,transparent 42%,#eef6ff 49%,#fff 72%,transparent 82%);filter:drop-shadow(0 0 3px rgba(183,216,255,.65))}
+body.quiz-playing .kz-xmas-snow,body.keyboard-active .kz-xmas-snow{opacity:.15}
+body.quiz-playing .kz-xmas-bauble,body.keyboard-active .kz-xmas-bauble{display:none}
+body.quiz-playing .kz-xmas-bulb,body.keyboard-active .kz-xmas-bulb{height:6px;opacity:.7;animation:none}
+@media(max-width:768px){.kz-xmas-flake:nth-child(n+19){display:none}.kz-xmas-bauble{width:13px;height:13px}.kz-xmas-bauble::after{left:3px}}
+@media(prefers-reduced-motion:reduce){.kz-xmas-snow{display:none}.kz-xmas-bulb{animation:none;opacity:.9}}
