@@ -71,20 +71,7 @@ body.keyboard-active { overflow-anchor: none; padding-bottom: 0; }
 .quiz-card { scroll-margin-top: 92px; }
 
 @media (max-width: 768px) {
-  /* Tijekom igre kviz ostaje na istom mjestu kao početni prozor nakon odabira kviza.
-     Ne pretvaramo ga više u fixed blok kad se otvori tipkovnica. */
   body.quiz-playing { overflow-x: hidden; }
-
-  body.quiz-playing .quiz-main-grid {
-    position: static;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    max-height: none;
-    overflow: visible;
-    padding-bottom: 0;
-  }
 
   body.quiz-playing .question-text { font-size: 0.95rem; line-height: 1.38; }
   body.quiz-playing .question-image { max-height: 150px; }
@@ -2871,6 +2858,58 @@ body.player-panel-open { overflow: hidden; }
   .mode-pill--multiplayer-platinum { min-height: 60px; padding: .55rem .72rem; }
   .mode-pill--multiplayer-platinum .mode-label { font-size: .9rem; }
   .mode-pill--multiplayer-platinum .mode-desc { font-size: .7rem; }
+}
+
+
+/* Aktivna mobilna igra: kartica ispod headera, do dna vidljivog viewporta. */
+@media (max-width: 768px) {
+  html.quiz-mobile-playing { overflow: hidden; scroll-behavior: auto; }
+  body.quiz-playing { overflow: hidden; padding-top: var(--quiz-header-height, 64px); }
+  body.quiz-playing .site-header {
+    position: fixed;
+    top: var(--visual-offset-top, 0px);
+    left: 0;
+    right: 0;
+  }
+  body.quiz-playing #quiz-card {
+    position: fixed;
+    z-index: 999;
+    top: calc(var(--visual-offset-top, 0px) + var(--quiz-header-height, 64px) + 6px);
+    left: max(6px, env(safe-area-inset-left));
+    right: max(6px, env(safe-area-inset-right));
+    width: auto;
+    height: max(0px, calc(var(--visual-height, 100dvh) - var(--quiz-header-height, 64px) - 12px - var(--quiz-bottom-inset, 0px)));
+    min-height: 0;
+    max-height: none;
+    padding: 0.65rem;
+    gap: 0.35rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.quiz-playing #quiz-card > * { flex-shrink: 0; }
+  body.quiz-playing #quiz-card .question-container {
+    flex: 1 1 auto;
+    min-height: 64px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  body.quiz-playing #quiz-card .question-image {
+    max-height: min(150px, calc(var(--visual-height, 100dvh) * 0.28));
+    object-fit: contain;
+  }
+  body.quiz-playing #quiz-card #btn-start[data-quiz-state="running"] { display: none; }
+  body.quiz-playing #quiz-card .answer-wrap { margin-top: 0; }
+  body.quiz-playing #quiz-card .control-row { margin-top: 0; }
+  body.quiz-playing #quiz-card .answer-input-row input { min-width: 0; }
+  body.quiz-playing:not(.abc-mode) #quiz-card .quiz-card-header {
+    min-height: 50px;
+    padding-left: 54px;
+  }
+  body.quiz-playing .atomic-joker-toolkit {
+    top: calc(var(--visual-offset-top, 0px) + var(--quiz-header-height, 64px) + 16px);
+    left: calc(max(6px, env(safe-area-inset-left)) + 10px);
+  }
 }
 
 </style>
@@ -7364,30 +7403,45 @@ if (!supabaseClient) {
     document.documentElement.style.setProperty("--visual-height", visualHeight + "px");
     document.documentElement.style.setProperty("--visual-offset-top", visualOffsetTop + "px");
     document.documentElement.style.setProperty("--keyboard-safe-space", keyboardSpace + "px");
+    const header = document.querySelector(".site-header");
+    if (header) {
+      document.documentElement.style.setProperty("--quiz-header-height", Math.ceil(header.getBoundingClientRect().height) + "px");
+    }
+    const keyboardOpen = !isAbcMode() && (keyboardSpace > 80 || document.activeElement === document.getElementById("answer-input"));
+    document.documentElement.style.setProperty("--quiz-bottom-inset", keyboardOpen ? "0px" : "env(safe-area-inset-bottom, 0px)");
   }
 
   function isMobileQuizLayout() {
     return window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
   }
 
+  let quizMobileReturnScroll = null;
+
+  function activateQuizPlayingLayout() {
+    updateKeyboardSafeSpace();
+    if (isMobileQuizLayout() && quizMobileReturnScroll === null) {
+      quizMobileReturnScroll = window.scrollY;
+    }
+    document.body.classList.add("quiz-playing");
+    document.documentElement.classList.toggle("quiz-mobile-playing", isMobileQuizLayout());
+    if (isAbcMode()) document.body.classList.remove("keyboard-active");
+    updateKeyboardSafeSpace();
+  }
+
   function focusAnswerInputSoon() {
     if (isAbcMode()) return;
     const input = document.getElementById("answer-input");
-    if (!input || input.disabled) return;
-
-    window.setTimeout(() => {
+    const focusInput = () => {
+      if (!input || input.disabled || !currentQuestion || quizFinished ||
+          document.getElementById("btn-start")?.dataset.quizState !== "running" || isAbcMode()) return;
+      activateQuizPlayingLayout();
+      document.body.classList.add("keyboard-active");
+      if (document.activeElement !== input) input.focus({ preventScroll: true });
       updateKeyboardSafeSpace();
-      document.body.classList.add("quiz-playing", "keyboard-active");
-      const stableScrollX = window.scrollX;
-      const stableScrollY = window.scrollY;
-      input.focus({ preventScroll: true });
-
-      /* Android/iOS mogu pokušati pomaknuti dokument kad se pojavi tipkovnica.
-         Vraćamo isti scroll položaj pa kartica ostaje ondje gdje je bila prije fokusa. */
-      requestAnimationFrame(() => {
-        window.scrollTo({ left: stableScrollX, top: stableScrollY, behavior: "auto" });
-      });
-    }, 80);
+    };
+    // Prvi fokus mora biti sinkron s klikom za mobilne preglednike.
+    focusInput();
+    if (input && document.activeElement !== input) window.setTimeout(focusInput, 80);
   }
 
   function closeMobileQuizFocus() {
@@ -7395,25 +7449,31 @@ if (!supabaseClient) {
     if (input) input.blur();
 
     document.body.classList.remove("quiz-playing", "keyboard-active", "quiz-results-visible");
+    document.documentElement.classList.remove("quiz-mobile-playing");
     document.documentElement.style.setProperty("--keyboard-safe-space", "0px");
+    const returnScroll = quizMobileReturnScroll;
+    quizMobileReturnScroll = null;
+    if (returnScroll !== null) {
+      requestAnimationFrame(() => {
+        if (!document.body.classList.contains("quiz-playing")) {
+          window.scrollTo({ top: returnScroll, behavior: "instant" });
+        }
+      });
+    }
   }
 
   function centerQuizCardForAbc() {
-    const grid = document.querySelector(".quiz-main-grid");
     const card = document.getElementById("quiz-card");
-    if (!grid || !card) return;
-
+    if (!card) return;
     if (!isMobileQuizLayout()) {
       window.setTimeout(() => {
         card.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
       }, 80);
       return;
     }
-
-    document.documentElement.style.setProperty("--keyboard-safe-space", "0px");
-    document.body.classList.add("quiz-playing");
-    document.body.classList.remove("keyboard-active", "quiz-results-visible");
-    grid.scrollTop = 0;
+    document.getElementById("answer-input")?.blur();
+    activateQuizPlayingLayout();
+    card.scrollTop = 0;
   }
 
   function focusQuizCardAfterSelection() {
@@ -7422,6 +7482,7 @@ if (!supabaseClient) {
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
+        if (document.body.classList.contains("quiz-playing")) return;
         const header = document.querySelector(".site-header");
         const headerBottom = header?.getBoundingClientRect().bottom || 0;
         const cardTop = card.getBoundingClientRect().top;
@@ -7448,29 +7509,16 @@ if (!supabaseClient) {
     });
   }
 
-  function keepQuizVisibleAboveKeyboard() {
-    const grid = document.querySelector(".quiz-main-grid");
-    const card = document.getElementById("quiz-card");
-    if (!grid || !card) return;
-
+  function refreshQuizViewport() {
     updateKeyboardSafeSpace();
-
-    if (!isMobileQuizLayout()) {
-      window.setTimeout(() => {
-        card.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
-      }, 80);
-      return;
-    }
-
-    document.body.classList.add("quiz-playing", "keyboard-active");
-    grid.scrollTop = 0;
+    document.documentElement.classList.toggle("quiz-mobile-playing",
+      document.body.classList.contains("quiz-playing") && isMobileQuizLayout());
   }
 
+  window.addEventListener("resize", refreshQuizViewport);
   if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", () => {
-      /* Samo osvježi podatke o tipkovnici. Ne pomiči dokument i ne premještaj kviz. */
-      updateKeyboardSafeSpace();
-    });
+    window.visualViewport.addEventListener("resize", refreshQuizViewport);
+    window.visualViewport.addEventListener("scroll", refreshQuizViewport);
   }
 
   /* ------------------ LOAD QUESTIONS (JSON) ------------------ */
@@ -8589,6 +8637,7 @@ if (!supabaseClient) {
           }
         }
         startNewRound(isTimedMode());
+        if (isMobileQuizLayout()) activateQuizPlayingLayout();
         if (isAbcMode()) centerQuizCardForAbc();
         else focusAnswerInputSoon();
       });
@@ -8617,10 +8666,11 @@ if (!supabaseClient) {
         }
       });
 
-      /* Fokus ne smije pomicati stranicu niti premještati kviz-karticu. */
+      /* Fokus tijekom igre osvjezava raspolozivu visinu. */
       answerInput.addEventListener("focus", () => {
         document.body.classList.add("keyboard-active");
-        if (currentQuestion) document.body.classList.add("quiz-playing");
+        if (currentQuestion && !quizFinished &&
+            document.getElementById("btn-start")?.dataset.quizState === "running") activateQuizPlayingLayout();
         updateKeyboardSafeSpace();
       });
 
@@ -9025,6 +9075,12 @@ if (!supabaseClient) {
       feedbackEl.classList.remove("correct", "incorrect");
     }
     renderAbcAnswerOptions(q);
+    if (isMobileQuizLayout() && document.body.classList.contains("quiz-playing")) {
+      const card = document.getElementById("quiz-card");
+      if (card) card.scrollTop = 0;
+      const questionContainer = card?.querySelector(".question-container");
+      if (questionContainer) questionContainer.scrollTop = 0;
+    }
   }
 
   function renderAbcAnswerOptions(question) {
