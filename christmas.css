@@ -1,7 +1,7 @@
 /* KvizToGo blagdanski ukrasi */
 .kz-xmas-snow,.kz-xmas-snow *,.kz-xmas-header,.kz-xmas-header *,.kz-xmas-logo-snow{pointer-events:none!important;user-select:none!important}
 .kz-xmas-snow{position:fixed;inset:0;z-index:1100;overflow:hidden;contain:layout paint style;opacity:.8}
-canvas.kz-xmas-snow{display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent}
+canvas.kz-xmas-snow{display:block;inset:0 auto auto 0;width:100vw;height:100vh;height:100lvh;margin:0;padding:0;border:0;background:transparent}
 .kz-xmas-static-header,.kz-xmas-logo-anchor{position:relative}
 .kz-xmas-header{position:absolute;z-index:2;inset:auto 0 0;height:0;overflow:visible}
 .kz-xmas-wire{position:absolute;height:2px;left:0;right:0;top:-2px;background:linear-gradient(90deg,#23472e,#395c80,#23472e);opacity:.9}

@@ -13,7 +13,7 @@ function startRealisticSnow(){
   const ctx=canvas.getContext("2d");
   if(!ctx)return;
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  const flakes=[];
+  const mobile=matchMedia("(max-width: 768px), (pointer: coarse)");
   const groups=[
     {count:150,type:"ellipse",radiusRange:[.2,.7]},
     {count:120,type:"crumpled",radius:.4},
@@ -21,69 +21,71 @@ function startRealisticSnow(){
     {count:40,type:"ellipse",radius:.85},
     {count:10,type:"crumpled",radius:.65}
   ];
-  let width=0,height=0,frame=0,last=0,spawnTimer=0;
-  function newFlake(group,initial){
-    const baseSize=width>=1024?height/1000:1;
-    const radius=(group.radius||rand(...group.radiusRange))*baseSize;
-    const points=[];
+  let width=0,height=0,frame=0,last=0,resizeTimer=0,flakes=[],sprites=[];
+  // Render each snow shape once; animation only moves the prepared sprites.
+  function sprite(group,dpr){
+    const baseSize=width>=1024?Math.min(1.7,height/1000):1;
+    const r=(group.radius||rand(...group.radiusRange))*baseSize;
+    const size=24;
+    const tile=document.createElement("canvas");
+    tile.width=tile.height=Math.ceil(size*dpr);
+    const g=tile.getContext("2d");
+    const actual=tile.width/size;
+    g.setTransform(actual,0,0,actual,tile.width/2,tile.height/2);
+    g.fillStyle="#fff";g.globalAlpha=rand(.6,1);
+    g.beginPath();
     if(group.type==="crumpled"){
       for(let i=0;i<6;i++){
-        const angle=i*Math.PI*2/6+Math.random()*.5;
-        const r=radius*4+Math.random()*2;
-        points.push({x:Math.cos(angle)*r,y:Math.sin(angle)*r});
+        const a=i*Math.PI/3+Math.random()*.5,rr=r*4+Math.random()*2;
+        if(i===0)g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);
+        else g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);
       }
-    }
-    return {x:rand(0,width),y:initial?rand(0,height):-rand(0,30),
-      radius, speedY:height/800+Math.random()*height/1200,
-      alpha:rand(.6,1),type:group.type,points,
-      drift:rand(-.14,.14),phase:rand(0,Math.PI*2),sway:rand(.025,.13)};
+      g.closePath();
+    }else g.ellipse(0,0,r*2,r*1.5,0,0,Math.PI*2);
+    g.fill();
+    return {tile,size};
   }
   function resize(){
-    const rect=canvas.getBoundingClientRect();
-    const w=Math.round(rect.width),h=Math.round(rect.height);
+    const rect=canvas.getBoundingClientRect(),w=Math.round(rect.width),h=Math.round(rect.height);
     if(w<1||h<1||(w===width&&h===height))return;
     const oldWidth=width,oldHeight=height;
     width=w;height=h;
-    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const dpr=mobile.matches?1:Math.min(window.devicePixelRatio||1,1.5);
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+    sprites=groups.map(group=>Array.from({length:10},()=>sprite(group,dpr)));
     if(oldWidth&&oldHeight){
-      for(const flake of flakes){flake.x*=width/oldWidth;flake.y*=height/oldHeight;flake.speedY*=height/oldHeight;}
-    }else{
-      for(const group of groups){group.current=0;const n=Math.round(group.count*.35);for(let i=0;i<n;i++){flakes.push(newFlake(group,true));group.current++;}}
+      for(const f of flakes){f.x*=width/oldWidth;f.y*=height/oldHeight;}
     }
-  }
-  function spawn(){
-    for(const group of groups){if(group.current<group.count){flakes.push(newFlake(group,false));group.current++;return;}}
+    // Same shapes and proportions as Netlify1, with fewer particles on phones.
+    const density=mobile.matches ? 0.52 : 1;
+    const existing=groups.map((_,i)=>flakes.filter(f=>f.group===i));
+    flakes=[];
+    groups.forEach((group,i)=>{
+      const count=Math.round(group.count*density);
+      for(let j=0;j<count;j++){
+        flakes.push(existing[i][j]||{group:i,variant:Math.floor(rand(0,10)),x:rand(0,width),y:rand(0,height),speed:rand(.8,1.4),drift:rand(-.14,.14),phase:rand(0,Math.PI*2),sway:rand(.025,.13)});
+      }
+    });
   }
   function draw(now){
     frame=0;
     if(document.hidden||motion.matches)return;
     if(!width||!height){resize();frame=requestAnimationFrame(draw);return;}
-    const elapsed=last?Math.min(50,now-last):16.67;
+    const elapsed=last?Math.min(40,now-last):16.67;
     last=now;
     const scale=elapsed/16.67;
-    spawnTimer+=elapsed;
-    if(spawnTimer>=50){spawnTimer%=50;spawn();}
     ctx.clearRect(0,0,width,height);
-    ctx.fillStyle="#fff";
     for(const f of flakes){
-      f.y+=f.speedY*scale;
+      f.y+=f.speed*(height/800)*scale;
       f.phase+=.012*scale;
       f.x+=(f.drift+Math.sin(f.phase)*f.sway)*scale;
-      if(f.x>width+10)f.x=-10;
-      if(f.x< -10)f.x=width+10;
-      if(f.y>height+10){f.y=-10;f.x=rand(0,width);}
-      ctx.globalAlpha=f.alpha;
-      ctx.beginPath();
-      if(f.type==="crumpled"){
-        ctx.moveTo(f.x+f.points[0].x,f.y+f.points[0].y);
-        for(let i=1;i<f.points.length;i++)ctx.lineTo(f.x+f.points[i].x,f.y+f.points[i].y);
-        ctx.closePath();
-      }else ctx.ellipse(f.x,f.y,f.radius*2,f.radius*1.5,0,0,Math.PI*2);
-      ctx.fill();
+      if(f.x>width+12)f.x=-12;
+      if(f.x< -12)f.x=width+12;
+      if(f.y>height+12){f.y=-12;f.x=rand(0,width);}
+      const s=sprites[f.group][f.variant];
+      ctx.drawImage(s.tile,f.x-s.size/2,f.y-s.size/2,s.size,s.size);
     }
-    ctx.globalAlpha=1;
     frame=requestAnimationFrame(draw);
   }
   function sync(){
@@ -92,7 +94,11 @@ function startRealisticSnow(){
     if(document.hidden||motion.matches){ctx.clearRect(0,0,width,height);return;}
     resize();frame=requestAnimationFrame(draw);
   }
-  window.addEventListener("resize",resize,{passive:true});
+  function scheduleResize(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{if(!document.hidden&&!motion.matches)resize();},180);
+  }
+  window.addEventListener("resize",scheduleResize,{passive:true});
   document.addEventListener("visibilitychange",sync);
   if(motion.addEventListener)motion.addEventListener("change",sync);
   else if(motion.addListener)motion.addListener(sync);
