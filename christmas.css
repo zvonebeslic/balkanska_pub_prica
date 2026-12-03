@@ -1,9 +1,7 @@
 /* KvizToGo blagdanski ukrasi */
 .kz-xmas-snow,.kz-xmas-snow *,.kz-xmas-header,.kz-xmas-header *,.kz-xmas-logo-snow{pointer-events:none!important;user-select:none!important}
 .kz-xmas-snow{position:fixed;inset:0;z-index:1100;overflow:hidden;contain:layout paint style;opacity:.8}
-.kz-xmas-flake{position:absolute;top:-22px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#f5f7fb;opacity:var(--alpha);box-shadow:0 0 5px rgba(183,216,255,.65);animation:kz-xmas-fall var(--duration) linear var(--delay) infinite}
-.kz-xmas-flake:nth-child(5n){background:transparent;width:auto;height:auto;box-shadow:none;color:#e5f0ff;font:normal var(--size)/1 system-ui,sans-serif}
-@keyframes kz-xmas-fall{0%{transform:translate3d(0,-18px,0) rotate(0deg)}50%{transform:translate3d(var(--sway),52vh,0) rotate(120deg)}100%{transform:translate3d(0,105vh,0) rotate(270deg)}}
+canvas.kz-xmas-snow{display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent}
 .kz-xmas-static-header,.kz-xmas-logo-anchor{position:relative}
 .kz-xmas-header{position:absolute;z-index:2;inset:auto 0 0;height:0;overflow:visible}
 .kz-xmas-wire{position:absolute;height:2px;left:0;right:0;top:-2px;background:linear-gradient(90deg,#23472e,#395c80,#23472e);opacity:.9}
@@ -18,5 +16,5 @@
 body.quiz-playing .kz-xmas-snow,body.keyboard-active .kz-xmas-snow{opacity:.15}
 body.quiz-playing .kz-xmas-bauble,body.keyboard-active .kz-xmas-bauble{display:none}
 body.quiz-playing .kz-xmas-bulb,body.keyboard-active .kz-xmas-bulb{height:6px;opacity:.7;animation:none}
-@media(max-width:768px){.kz-xmas-flake:nth-child(n+19){display:none}.kz-xmas-bauble{width:13px;height:13px}.kz-xmas-bauble::after{left:3px}}
-@media(prefers-reduced-motion:reduce){.kz-xmas-snow{display:none}.kz-xmas-bulb{animation:none;opacity:.9}}
+@media(max-width:768px){.kz-xmas-bauble{width:13px;height:13px}.kz-xmas-bauble::after{left:3px}}
+@media(prefers-reduced-motion:reduce){canvas.kz-xmas-snow{display:none}.kz-xmas-bulb{animation:none;opacity:.9}}
