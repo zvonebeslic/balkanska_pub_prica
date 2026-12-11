@@ -1906,7 +1906,7 @@ function renderSharedSlide(root,slide,options={}){
    (questionProgress?'<div class="rubric-question-progress">'+esc(questionProgress)+'</div>':"")+'</div>'+
   '<div class="screen-body'+(singleImage?' has-single-image'+imageZoomClass:'')+'" style="--question-scale:'+fontScale+'">'+
   (singleImage?'<div class="question-copy">':"")+
-  '<div class="screen-title question-fixed">'+esc(question)+'</div>'+
+  '<div class="screen-title question-fixed"'+(slide.sectionCode==="povezano"?' style="text-align:center;text-wrap:balance"':"")+'>'+esc(question)+'</div>'+
   lyricBlanks+
   (choices?'<div class="screen-choices'+(slide.sectionCode==="abc"?" abc-choices":"")+(imageChoices?" image-choices":"")+'">'+choices+'</div>':"")+
   (singleImage?answerMarkup+'</div>':"")+
