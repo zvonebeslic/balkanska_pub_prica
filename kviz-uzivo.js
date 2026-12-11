@@ -204,7 +204,7 @@ async function installExampleQuiz(){
  if(!stageMode&&project)await persist();
  let quiz=(await storeAll("quizzes")).find(isVolOneQuiz);
  if(!quiz){quiz=await makeExampleQuiz();await persist(quiz);}
- project=quiz;position={r:0,s:0,i:0};slideIndex=0;revealed=false;showBoard=false;
+ project=quiz;await ktgMediaHydrate(quiz);await persist(quiz);position={r:0,s:0,i:0};slideIndex=0;revealed=false;showBoard=false;
  localStorage.setItem("kviztogo_live_id",project.id);
  ensureChannel();await refreshSelect();renderAll();
  $("scoresBtn").textContent="🏆 Prikaži ljestvicu";
@@ -215,7 +215,8 @@ function openDB(){return new Promise((resolve,reject)=>{
  req.onupgradeneeded=()=>{const x=req.result;if(!x.objectStoreNames.contains("quizzes"))x.createObjectStore("quizzes",{keyPath:"id"});if(!x.objectStoreNames.contains("assets"))x.createObjectStore("assets",{keyPath:"id"});if(!x.objectStoreNames.contains("history"))x.createObjectStore("history",{keyPath:"id"});};
  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
 });}
-function storeGet(store,id){return new Promise((resolve,reject)=>{const t=db.transaction(store,"readonly");const q=t.objectStore(store).get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
+function storeGet(store,id){if(store==="assets"&&typeof id==="string"&&id.startsWith("cloud:"))return ktgMediaRead(id);return ktgLocalGet(store,id);}
+function ktgLocalGet(store,id){return new Promise((resolve,reject)=>{const t=db.transaction(store,"readonly");const q=t.objectStore(store).get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
 function storeAll(store){return new Promise((resolve,reject)=>{const t=db.transaction(store,"readonly");const q=t.objectStore(store).getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error);});}
 function storePut(store,value){return new Promise((resolve,reject)=>{const t=db.transaction(store,"readwrite");t.objectStore(store).put(value);t.oncomplete=resolve;t.onerror=()=>reject(t.error||new Error("Spremanje nije uspjelo"));});}
 function storeDelete(store,key){return new Promise((resolve,reject)=>{const t=db.transaction(store,"readwrite");t.objectStore(store).delete(key);t.oncomplete=resolve;t.onerror=()=>reject(t.error);});}
@@ -797,6 +798,7 @@ function renderEditor(){
   '</div>';
  $("mediaInput").addEventListener("change",uploadMedia);
  const remove=$("removeMedia");if(remove)remove.addEventListener("click",removeMedia);
+ const cloudLogin=document.createElement("button");cloudLogin.type="button";cloudLogin.textContent="Prijava za trajnu pohranu";cloudLogin.addEventListener("click",ktgMediaLogin);$("mediaInput").parentElement.insertAdjacentElement("afterend",cloudLogin);
  if(c.code==="abc"){
   $("questionEdit").querySelectorAll("[data-option-image-upload]").forEach(input=>
    input.addEventListener("change",e=>uploadABCOptionImage(e,Number(input.dataset.optionImageUpload))));
@@ -1369,42 +1371,130 @@ function changeQuestionSize(action){
  scheduleSave();
  renderAll();
 }
-async function uploadABCOptionImage(event,index){
- const file=event.target.files?.[0];
- if(!file||!Number.isInteger(index)||index<0||index>2)return;
- if(!file.type.startsWith("image/")){toast("Za A, B i C možeš dodavati samo slike.",true);return;}
- if(file.size>30*1024*1024){toast("Slika je veća od 30 MB. Odaberi manju datoteku.",true);return;}
- const q=itemAt(position.r,position.s,position.i);
- if(!q||ROUNDS[position.r]?.sections?.[position.s]?.code!=="abc")return;
- const id=uid();
+
+/* Durable private media: account + quiz + round/rubric/question + media slot. */
+const KTG_MEDIA_BUCKET="pub-quiz-media",KTG_MEDIA_TABLE="pub_quiz_media";
+let ktgMediaClient=null,ktgMediaBusy=false;
+function ktgMediaApi(){
+ if(!ktgMediaClient)ktgMediaClient=window.supabase?.createClient("https://hssfjguysejbosvholqu.supabase.co","sb_publishable_1wlZVov1csReXuZEgcuInA_7F7_gzIy",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
+ if(!ktgMediaClient)throw Error("Supabase nije dostupan.");
+ return ktgMediaClient;
+}
+async function ktgMediaUser(required=false){
+ const {data,error}=await ktgMediaApi().auth.getSession();
+ if(error)throw error;
+ const user=data.session?.user;
+ if(!user&&required)throw Error("Prvo klikni Prijava za trajnu pohranu i prijavi se.");
+ return user||null;
+}
+async function ktgMediaLogin(){
  try{
-  await storePut("assets",{id,name:file.name,type:file.type,blob:file});
+  if(await ktgMediaUser()){toast("Već si prijavljen za trajnu pohranu.");return;}
+  const url=new URL(location.href);url.hash="";
+  const {error}=await ktgMediaApi().auth.signInWithOAuth({provider:"google",options:{redirectTo:url.href}});
+  if(error)throw error;
+ }catch(e){toast("Prijava nije uspjela: "+e.message,true);}
+}
+function ktgMediaQuizKey(p){
+ if(isVolOneQuiz(p))return "vol1";
+ if(isVolTwoQuiz(p))return "vol2";
+ return "quiz-"+p.id;
+}
+function ktgMediaSlot(pos,index){return pos.r+"/"+pos.s+"/"+pos.i+"/"+(index===null?"main":"abc-"+index);}
+function ktgMediaAssign(q,index,row){
+ const id=row.object_path?"cloud:"+row.object_path:"";
+ if(index===null){
+  q.mediaId=id;q.mediaName=row.filename||"";q.mediaType=row.mime_type||"";q.mediaUrl="";
+ }else{
   q.optionMediaIds=Array.from({length:3},(_,i)=>q.optionMediaIds?.[i]||"");
   q.optionMediaNames=Array.from({length:3},(_,i)=>q.optionMediaNames?.[i]||"");
   q.optionImages=Array.from({length:3},(_,i)=>q.optionImages?.[i]||"");
-  q.optionMediaIds[index]=id;q.optionMediaNames[index]=file.name;q.optionImages[index]="";
-  scheduleSave();
-  if(itemAt(position.r,position.s,position.i)===q){renderEditor();renderScreen($("previewPane"),"preview");pushStage();}
-  toast("Spremljena je slika za odgovor "+["A","B","C"][index]+".");
- }catch(error){toast("Slika nije spremljena: "+error.message,true);}
+  q.optionMediaIds[index]=id;q.optionMediaNames[index]=row.filename||"";q.optionImages[index]="";
+ }
 }
-function removeABCOptionImage(index){
- if(!Number.isInteger(index)||index<0||index>2)return;
- const q=itemAt(position.r,position.s,position.i);if(!q)return;
- if(Array.isArray(q.optionMediaIds))q.optionMediaIds[index]="";
- if(Array.isArray(q.optionMediaNames))q.optionMediaNames[index]="";
- if(Array.isArray(q.optionImages))q.optionImages[index]="";
- scheduleSave();renderEditor();renderScreen($("previewPane"),"preview");pushStage();
+async function ktgMediaHydrate(p){
+ if(!p)return false;
+ try{
+  const user=await ktgMediaUser();if(!user)return false;
+  const {data,error}=await ktgMediaApi().from(KTG_MEDIA_TABLE).select("slot,object_path,filename,mime_type").eq("user_id",user.id).eq("quiz_key",ktgMediaQuizKey(p));
+  if(error)throw error;
+  for(const row of data||[]){
+   const parts=row.slot.split("/");if(parts.length!==4)continue;
+   const [r,s,i]=parts.slice(0,3).map(Number),slot=parts[3],q=itemAt(r,s,i,p);
+   if(!q||!(slot==="main"||/^abc-[0-2]$/.test(slot)))continue;
+   ktgMediaAssign(q,slot==="main"?null:Number(slot.slice(-1)),row);
+  }
+  return true;
+ }catch(e){toast("Mediji sa Supabasea nisu učitani: "+e.message,true);return false;}
+}
+async function ktgMediaRead(id){
+ const user=await ktgMediaUser(true),path=id.slice(6);
+ if(!path.startsWith(user.id+"/"))throw Error("Ovaj medij pripada drugom računu.");
+ const cached=await ktgLocalGet("assets",id);if(cached?.blob)return cached;
+ const {data,error}=await ktgMediaApi().storage.from(KTG_MEDIA_BUCKET).download(path);
+ if(error)throw error;
+ const asset={id,name:path.split("/").pop(),type:data.type,blob:data};
+ try{await storePut("assets",asset);}catch(e){console.warn("Lokalna kopija medija nije spremljena",e);}
+ return asset;
+}
+async function ktgMediaChange(file,index){
+ if(ktgMediaBusy){toast("Pričekaj da se prethodni medij spremi.",true);return;}
+ const p=project,pos={...position},q=itemAt(pos.r,pos.s,pos.i,p);
+ if(!p||!q)return;
+ if(p.unsavedDraft){toast("Prvo spremi novi kviz, pa dodaj medij.",true);return;}
+ ktgMediaBusy=true;
+ let newPath=null,committed=false;
+ try{
+  const user=await ktgMediaUser(true),api=ktgMediaApi(),bucket=api.storage.from(KTG_MEDIA_BUCKET);
+  const quizKey=ktgMediaQuizKey(p),slot=ktgMediaSlot(pos,index);
+  const old=await api.from(KTG_MEDIA_TABLE).select("object_path").eq("user_id",user.id).eq("quiz_key",quizKey).eq("slot",slot).maybeSingle();
+  if(old.error)throw old.error;
+  toast(file?"Prenosim medij na Supabase…":"Uklanjam medij…");
+  if(file){
+   const ext=(file.name.match(/\.([a-z0-9]{1,10})$/i)||[])[1]||"bin";
+   newPath=user.id+"/"+quizKey+"/"+slot+"/"+uid()+"."+ext.toLowerCase();
+   const result=await bucket.upload(newPath,file,{contentType:file.type,upsert:false});
+   if(result.error)throw result.error;
+  }
+  const row={user_id:user.id,quiz_key:quizKey,slot,object_path:newPath,filename:file?.name||null,mime_type:file?.type||null,updated_at:new Date().toISOString()};
+  const result=await api.from(KTG_MEDIA_TABLE).upsert(row,{onConflict:"user_id,quiz_key,slot"});
+  if(result.error)throw result.error;
+  committed=true;
+  const priorId=index===null?q.mediaId:q.optionMediaIds?.[index];
+  ktgMediaAssign(q,index,row);
+  if(file){try{await storePut("assets",{id:"cloud:"+newPath,name:file.name,type:file.type,blob:file});}catch(e){console.warn(e);}}
+  try{await persist(p);}catch(e){console.warn("Trajno spremljeno, lokalna kopija nije ažurirana",e);}
+  let cleanupError=null;
+  if(old.data?.object_path&&old.data.object_path!==newPath){
+   const removed=await bucket.remove([old.data.object_path]);cleanupError=removed.error;
+  }
+  if(priorId&&priorId.startsWith("cloud:")&&priorId!=="cloud:"+newPath)try{await storeDelete("assets",priorId);}catch(e){console.warn(e);}
+  if(project===p){renderAll();pushStage();}
+  toast(cleanupError?"Promjena je trajno spremljena, ali stara datoteka nije fizički uklonjena.":file?"✓ Medij trajno spremljen na Supabase.":"✓ Medij uklonjen sa Supabasea.",!!cleanupError);
+ }catch(e){
+  if(newPath&&!committed)try{await ktgMediaApi().storage.from(KTG_MEDIA_BUCKET).remove([newPath]);}catch(_){}
+  toast(committed?"Medij je spremljen na Supabase, ali prikaz treba osvježiti.":"Medij nije spremljen: "+e.message,true);
+ }finally{ktgMediaBusy=false;}
+}
+
+async function uploadABCOptionImage(event,index){
+ const f=event.target.files?.[0];event.target.value="";
+ if(!f||!Number.isInteger(index)||index<0||index>2)return;
+ if(!f.type.startsWith("image/"))return toast("Za A, B i C možeš dodavati samo slike.",true);
+ if(f.size>30*1024*1024)return toast("Slika je veća od 30 MB.",true);
+ if(ROUNDS[position.r]?.sections?.[position.s]?.code!=="abc")return;
+ await ktgMediaChange(f,index);
+}
+async function removeABCOptionImage(index){
+ if(Number.isInteger(index)&&index>=0&&index<=2)await ktgMediaChange(null,index);
 }
 async function uploadMedia(e){
- const f=e.target.files?.[0];if(!f)return;
- if(!/^(image|audio|video)\//.test(f.type)){toast("Odaberi sliku, audio ili video datoteku.",true);return;}
- if(f.size>250*1024*1024){toast("Datoteka je veća od 250 MB. Koristi manji video ili poveznicu.",true);return;}
- const q=itemAt(position.r,position.s,position.i),id=uid();
- try{await storePut("assets",{id,name:f.name,type:f.type,blob:f});q.mediaId=id;q.mediaName=f.name;q.mediaType=f.type;scheduleSave();renderEditor();renderScreen($("previewPane"),"preview");pushStage();toast(f.type.startsWith("image/")?"Slika spremljena. Automatski se prilagođava prikazu na TV-u.":"Medij spremljen na ovom uređaju.");}
- catch(err){toast("Medij nije spremljen: "+err.message,true);}
+ const f=e.target.files?.[0];e.target.value="";if(!f)return;
+ if(!/^(image|audio|video)\//.test(f.type))return toast("Odaberi sliku, audio ili video datoteku.",true);
+ if(f.size>250*1024*1024)return toast("Datoteka je veća od 250 MB.",true);
+ await ktgMediaChange(f,null);
 }
-function removeMedia(){const q=itemAt(position.r,position.s,position.i);q.mediaId="";q.mediaName="";q.mediaType="";scheduleSave();renderAll();}
+async function removeMedia(){await ktgMediaChange(null,null);}
 async function addTeam(){
  const name=$("teamName").value.trim();if(!name)return;
  if(project.teams.some(t=>t.name.toLowerCase()===name.toLowerCase())){toast("Ekipa s tim imenom već postoji.",true);return;}
@@ -2426,7 +2516,7 @@ function bindEditor(){
  $("quizSelect").addEventListener("change",async e=>{
   discardPictureSizeDrafts();
   endPairing();clearTimeout(saveTimer);await persist();const q=await storeGet("quizzes",e.target.value);if(!q)return;
-  project=q;localStorage.setItem("kviztogo_live_id",q.id);position={r:0,s:0,i:0};slideIndex=0;revealed=false;showBoard=false;ensureChannel();renderAll();
+  project=q;await ktgMediaHydrate(q);await persist(q);localStorage.setItem("kviztogo_live_id",q.id);position={r:0,s:0,i:0};slideIndex=0;revealed=false;showBoard=false;ensureChannel();renderAll();
  });
  $("exampleBtn").addEventListener("click",async()=>{
   const button=$("exampleBtn");button.disabled=true;
@@ -2600,7 +2690,7 @@ async function init(){
     return;
    }
    localStorage.setItem("kviztogo_live_id",project.id);
-   bindEditor();ensureChannel();await refreshSelect();renderAll();showView("home");
+   await ktgMediaHydrate(project);await persist(project);bindEditor();ensureChannel();await refreshSelect();renderAll();showView("home");
    $("saveStatus").textContent=cleanup.deleted?
     "✓ Ostavljeni Vol. 1 i Vol. 2. Uklonjeno suvišnih kvizova: "+cleanup.deleted:
     "✓ U Moji kvizovi spremaju se samo izričito dodani kvizovi.";
