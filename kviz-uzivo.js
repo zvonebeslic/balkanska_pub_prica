@@ -769,7 +769,7 @@ function renderEditor(){
     (hasFile||hasLink?pictureScaleEditor("option",q.optionMediaScales?.[k],k):"")+
     '</div>';
   }).join("")+'</div>';
-  answerFields+='<label class="abc-hide-names-label"><input type="checkbox" data-abc-hide-names'+(q.abcHideNames?' checked':'')+'> Sakrij nazive ponuđenih odgovora dok se ne otkrije rješenje (za prepoznavanje po slikama)</label>';
+  answerFields+='<p class="muted tiny">Kad su dodane slike ponuđenih odgovora, njihovi se nazivi prikazuju tek nakon otkrivanja rješenja.</p>';
   answerFields+='<label>Točan odgovor <select data-field="correct">'+["A","B","C"].map(v=>'<option value="'+v+'"'+(q.correct===v?' selected':'')+'>'+v+'</option>').join("")+'</select></label>'; }else if(c.code==="vjerovali"){
   answerFields='<label>Točan odgovor <select data-field="truth"><option value="Točno"'+(q.truth==="Točno"?' selected':'')+'>Točno</option><option value="Netočno"'+(q.truth==="Netočno"?' selected':'')+'>Netočno</option></select></label>';
  }else if(c.code==="pjevaj"){
@@ -1670,7 +1670,7 @@ function sharedSlide(atIndex=slideIndex,preload=false){
    section.code==="vjerovali"?["Točno","Netočno"]:[],
   optionImages,
   optionMediaIds:section.code==="abc"?(q.optionMediaIds||[]).slice(0,3):[],
-  abcHideNames:section.code==="abc"&&!!q.abcHideNames,
+  abcHideNames:hasABCOptionImages,
   correct:isRevealed?(section.code==="abc"?q.correct:section.code==="vjerovali"?q.truth:""):"",
   answer:isRevealed?createAnswer(slide.r,slide.s,slide.i,q):"",
   truthExplanation:isRevealed&&section.code==="vjerovali"?String(q.note||"").trim():"",
@@ -1884,7 +1884,7 @@ function renderSharedSlide(root,slide,options={}){
    const name=String(t).replace(/^[ABC]\)\s*/,"");
    return '<div class="screen-choice image-choice'+(isCorrect?" correct":"")+'">'+
     '<div class="image-choice-heading"><strong class="image-choice-letter">'+letter+')</strong>'+
-    (!slide.abcHideNames||slide.revealed?'<span class="image-choice-caption'+(isCorrect?" image-choice-revealed":"")+'">'+esc(name)+'</span>':"")+'</div>'+
+    (slide.revealed?'<span class="image-choice-caption'+(isCorrect?" image-choice-revealed":"")+'">'+esc(name)+'</span>':"")+'</div>'+
     (img?'<div class="image-choice-viewport"><img src="'+esc(img)+'" alt="Slika ponuđenog odgovora '+letter+'" loading="eager" style="--image-scale:'+(pictureScale(slide.optionMediaScales?.[i])/100)+'"></div>':'<span class="image-choice-placeholder">Slika '+letter+' još nije učitana</span>')+
     '</div>';
   }
@@ -2599,12 +2599,6 @@ function bindEditor(){
  $("questionEdit").addEventListener("input",changeField);
  $("questionEdit").addEventListener("change",changeField);
  $("questionEdit").addEventListener("click",updatePictureScale);
- $("questionEdit").addEventListener("change",e=>{
-  if(!e.target.matches("[data-abc-hide-names]"))return;
-  const q=itemAt(position.r,position.s,position.i);if(!q)return;
-  q.abcHideNames=e.target.checked;
-  scheduleSave();renderScreen($("previewPane"),"preview");pushStage();
- });
  $("prevBtn").addEventListener("click",()=>changePosition(-1));
  $("nextBtn").addEventListener("click",()=>changePosition(1));
  $("hostRoundJump").addEventListener("click",e=>{
