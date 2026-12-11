@@ -798,7 +798,7 @@ function renderEditor(){
   '</div>';
  $("mediaInput").addEventListener("change",uploadMedia);
  const remove=$("removeMedia");if(remove)remove.addEventListener("click",removeMedia);
- const cloudLogin=document.createElement("button");cloudLogin.type="button";cloudLogin.textContent="Prijava za trajnu pohranu";cloudLogin.addEventListener("click",ktgMediaLogin);$("mediaInput").parentElement.insertAdjacentElement("afterend",cloudLogin);
+
  if(c.code==="abc"){
   $("questionEdit").querySelectorAll("[data-option-image-upload]").forEach(input=>
    input.addEventListener("change",e=>uploadABCOptionImage(e,Number(input.dataset.optionImageUpload))));
@@ -1384,16 +1384,42 @@ async function ktgMediaUser(required=false){
  const {data,error}=await ktgMediaApi().auth.getSession();
  if(error)throw error;
  const user=data.session?.user;
- if(!user&&required)throw Error("Prvo klikni Prijava za trajnu pohranu i prijavi se.");
+ if(!user&&required)throw Error("Prijava je istekla. Ponovno otvori uređivač kviza.");
  return user||null;
 }
-async function ktgMediaLogin(){
+// Authoring always uses durable storage. Authenticate once on entering the editor.
+let ktgEditorOpening=false;
+async function ktgOpenEditor(mode="edit"){
+ if(ktgEditorOpening)return;
+ ktgEditorOpening=true;
  try{
-  if(await ktgMediaUser()){toast("Već si prijavljen za trajnu pohranu.");return;}
-  const url=new URL(location.href);url.hash="";
-  const {error}=await ktgMediaApi().auth.signInWithOAuth({provider:"google",options:{redirectTo:url.href}});
-  if(error)throw error;
- }catch(e){toast("Prijava nije uspjela: "+e.message,true);}
+  const user=await ktgMediaUser();
+  if(!user){
+   sessionStorage.setItem("ktg-editor-resume",JSON.stringify({mode,id:project?.id||""}));
+   const redirectTo=new URL(location.pathname,location.origin).href;
+   const {error}=await ktgMediaApi().auth.signInWithOAuth({provider:"google",options:{redirectTo}});
+   if(error){sessionStorage.removeItem("ktg-editor-resume");throw error;}
+   return;
+  }
+  sessionStorage.removeItem("ktg-editor-resume");
+  if(mode==="new"){
+   endPairing();clearTimeout(saveTimer);await persist();
+   project=createQuiz();project.unsavedDraft=true;
+   position={r:0,s:0,i:0};slideIndex=0;revealed=false;showBoard=false;
+   ensureChannel();renderAll();
+   showView("edit");
+   toast("Novi kviz je nacrt. Dodaje se u Moje kvizove nakon gumba Spremi novi kviz.");
+   return;
+  }
+  if(!project)return;
+  if(!project.unsavedDraft){
+   const ok=await ktgMediaHydrate(project);
+   if(!ok)throw Error("Nije moguće učitati trajnu pohranu. Provjeri vezu i ponovno otvori uređivač.");
+   await persist(project);
+  }
+  showView("edit");
+ }catch(e){toast("Uređivač nije otvoren: "+e.message,true);}
+ finally{ktgEditorOpening=false;}
 }
 function ktgMediaQuizKey(p){
  if(isVolOneQuiz(p))return "vol1";
@@ -2530,11 +2556,11 @@ function bindEditor(){
  $("historyBtn").addEventListener("click",()=>showView("history"));
  $("backHostHistory").addEventListener("click",()=>showView("home"));
  $("hostManageBtn").addEventListener("click",()=>showView("manage"));
- $("openEditorBtn").addEventListener("click",()=>showView("edit"));
+ $("openEditorBtn").addEventListener("click",()=>ktgOpenEditor());
  $("backHostEdit").addEventListener("click",()=>showView("host"));
  $("backHostManage").addEventListener("click",()=>showView("host"));
  $("manageOpenBtn").addEventListener("click",()=>{startPlayedSession();showView("host");});
- $("manageEditBtn").addEventListener("click",()=>showView("edit"));
+ $("manageEditBtn").addEventListener("click",()=>ktgOpenEditor());
  $("pairBtn").addEventListener("click",()=>{
   try{startPairing();toast("Poveži TV pomoću koda, a mobitel privatnom poveznicom.");}
   catch(e){toast(e.message,true);}
@@ -2558,13 +2584,7 @@ function bindEditor(){
   catch(e){toast("Ne mogu učitati primjer: "+e.message,true);}
   finally{button.disabled=false;}
  });
- $("newBtn").addEventListener("click",async()=>{
-  endPairing();clearTimeout(saveTimer);await persist();
-  project=createQuiz();project.unsavedDraft=true;
-  position={r:0,s:0,i:0};slideIndex=0;revealed=false;showBoard=false;
-  ensureChannel();renderAll();showView("edit");
-  toast("Novi kviz je nacrt. Dodaje se u Moje kvizove tek nakon gumba Spremi novi kviz.");
- });
+ $("newBtn").addEventListener("click",()=>ktgOpenEditor("new"));
  $("saveNewQuizBtn").addEventListener("click",()=>saveDraftAsNewQuiz().catch(e=>toast("Spremanje nije uspjelo: "+e.message,true)));
  $("deleteBtn").addEventListener("click",async()=>{
   if(!project||project.unsavedDraft)return;
@@ -2726,6 +2746,18 @@ async function init(){
    }
    localStorage.setItem("kviztogo_live_id",project.id);
    await ktgMediaHydrate(project);await persist(project);bindEditor();ensureChannel();await refreshSelect();renderAll();showView("home");
+   const pendingEditor=sessionStorage.getItem("ktg-editor-resume");
+   if(pendingEditor){
+    sessionStorage.removeItem("ktg-editor-resume");
+    try{
+     const pending=JSON.parse(pendingEditor);
+     if(await ktgMediaUser()){
+      const resumeQuiz=pending.id&&all.find(q=>q.id===pending.id);
+      if(resumeQuiz&&resumeQuiz!==project){project=resumeQuiz;localStorage.setItem("kviztogo_live_id",project.id);ensureChannel();await refreshSelect();}
+      await ktgOpenEditor(pending.mode==="new"?"new":"edit");
+     }else toast("Prijava nije dovršena. Ponovno otvori uređivač.",true);
+    }catch(error){toast("Uređivač nije otvoren: "+error.message,true);}
+   }
    $("saveStatus").textContent=cleanup.deleted?
     "✓ Ostavljeni Vol. 1 i Vol. 2. Uklonjeno suvišnih kvizova: "+cleanup.deleted:
     "✓ U Moji kvizovi spremaju se samo izričito dodani kvizovi.";
