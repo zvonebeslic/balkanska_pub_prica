@@ -1510,6 +1510,40 @@ function validateImported(raw){
  }
 }
 function walkItems(q,fn){q.rounds.forEach(r=>r.sections.forEach(s=>s.items.forEach(fn)));}
+
+/* Portable web edition: a complete quiz with embedded file contents, no cloud credentials. */
+async function exportWebEdition(){
+ const p=project;if(!p)return;
+ const vol=isVolOneQuiz(p)?"1":isVolTwoQuiz(p)?"2":null;
+ if(!vol){toast("Izvoz za web trenutačno je namijenjen Vol. 1 i Vol. 2.",true);return;}
+ const button=$("exportWebBtn");if(ktgMediaBusy){toast("Pričekaj završetak prijenosa medija.",true);return;}
+ button.disabled=true;
+ try{
+  toast("Pripremam kompletan kviz za web…");
+  const copy=structuredClone(p),assets={},remap=new Map(),ids=new Set();
+  walkItems(copy,q=>{if(q.mediaId)ids.add(q.mediaId);for(const id of q.optionMediaIds||[])if(id)ids.add(id);});
+  let n=0;
+  for(const old of ids){
+   const a=await storeGet("assets",old);
+   if(!a?.blob)throw Error("Nedostaje medij: "+old+". Izvoz je zaustavljen kako ne bi izgubio datoteku.");
+   const id="asset-"+(++n);
+   const data=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(fr.error);fr.readAsDataURL(a.blob);});
+   if(!/^data:(image|audio|video)\//.test(data))throw Error("Nepodržani medij: "+a.name);
+   assets[id]={name:a.name||"Medij",type:a.blob.type,data};remap.set(old,id);
+   button.textContent="Izvoz "+n+"/"+ids.size;
+  }
+  walkItems(copy,q=>{if(q.mediaId)q.mediaId=remap.get(q.mediaId);if(Array.isArray(q.optionMediaIds))q.optionMediaIds=q.optionMediaIds.map(id=>id?remap.get(id):"");});
+  // Scores and personal team details do not belong in the public edition.
+  const edition={id:"web-vol"+vol,title:copy.title,sampleSource:copy.sampleSource,rounds:copy.rounds,teams:[],updatedAt:Date.now()};
+  validateImported(edition);
+  const blob=new Blob([JSON.stringify({format:"kviztogo-web-1",volume:Number(vol),quiz:edition,assets})],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="kviz-uzivo-vol"+vol+"-komplet.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  toast("Kompletan kviz izvezen: "+n+" datoteka.");
+ }catch(e){toast("Izvoz nije uspio: "+e.message,true);}
+ finally{button.disabled=false;button.textContent="↓ Izvezi komplet za web";}
+}
+
 async function exportQuiz(){
  if(!project)return;
  try{
@@ -1520,7 +1554,7 @@ async function exportQuiz(){
    for(const id of q.optionMediaIds||[])if(id)ids.add(id);
   });
   for(const id of ids){
-   const a=await storeGet("assets",id);if(!a?.blob)continue;
+   const a=await storeGet("assets",id);if(!a?.blob)throw Error("Nedostaje medij: "+id+". Izvoz je zaustavljen.");
    if(a.blob.size>50*1024*1024&&!confirm("Datoteka "+a.name+" ima više od 50 MB. Izvoz JSON-a s videom može biti vrlo velik. Nastaviti?")){throw Error("Izvoz je otkazan.");}
    const data=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(a.blob);});
    assets[id]={name:a.name,type:a.type,data};
@@ -2547,6 +2581,7 @@ function bindEditor(){
  $("importBtn").addEventListener("click",()=>$("importFile").click());
  $("importFile").addEventListener("change",e=>{importQuiz(e.target.files[0]);e.target.value="";});
  $("exportBtn").addEventListener("click",exportQuiz);
+ $("exportWebBtn").addEventListener("click",exportWebEdition);
  $("quizTitle").addEventListener("input",e=>{project.title=e.target.value;scheduleSave();updateStudio();pushStage();});
  $("quizTitle").addEventListener("change",refreshSelect);
  $("nav").addEventListener("click",e=>{const el=e.target.closest("button[data-r]");if(el)selectPosition(+el.dataset.r,+el.dataset.s,+el.dataset.i);});
