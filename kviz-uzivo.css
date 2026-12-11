@@ -1361,10 +1361,24 @@ body{background:radial-gradient(ellipse 110% 70% at 70% -15%,#103149 0%,#081522 
  .slide--question .has-single-image.zoom-image-xl .screen-media img{max-height:43vh;max-width:100%}
 }
 
-/* Center question text on phones; retain the left-aligned TV picture layout. */
+/* Center questions and revealed answers on phones; preserve the TV picture layout. */
 @media (max-width:650px), (max-width:950px) and (hover:none) and (pointer:coarse){
+ .slide--question .has-single-image .question-copy{
+  align-items:center;
+  text-align:center;
+ }
  .slide--question .has-single-image .question-copy .screen-title{
   text-align:center;
   text-wrap:balance;
+ }
+ .slide--question .has-single-image .question-copy .screen-answer,
+ .slide--question .has-single-image .question-copy .screen-choices,
+ .slide--question .has-single-image .question-copy .truth-answer-note,
+ .slide--question .has-single-image .question-copy .association-answer-note,
+ .slide--question .has-single-image .question-copy .estimate-accepted-range{
+  align-self:center;
+  margin-inline:auto;
+  text-align:center;
+  justify-content:center;
  }
 }
