@@ -1376,15 +1376,29 @@ function changeQuestionSize(action){
 const KTG_MEDIA_BUCKET="pub-quiz-media",KTG_MEDIA_TABLE="pub_quiz_media";
 let ktgMediaClient=null,ktgMediaBusy=false;
 function ktgMediaApi(){
- if(!ktgMediaClient)ktgMediaClient=window.supabase?.createClient("https://hssfjguysejbosvholqu.supabase.co","sb_publishable_1wlZVov1csReXuZEgcuInA_7F7_gzIy",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
+ if(!ktgMediaClient)ktgMediaClient=window.supabase?.createClient("https://hssfjguysejbosvholqu.supabase.co","sb_publishable_1wlZVov1csReXuZEgcuInA_7F7_gzIy",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:"ktg-private-pub-editor-session-v1"}});
  if(!ktgMediaClient)throw Error("Supabase nije dostupan.");
  return ktgMediaClient;
 }
+let ktgEditorSessionPending=null;
 async function ktgMediaUser(required=false){
- const {data,error}=await ktgMediaApi().auth.getSession();
+ const api=ktgMediaApi();
+ const key=new URLSearchParams(location.hash.slice(1)).get("editor");
+ if(key){
+  if(!ktgEditorSessionPending)ktgEditorSessionPending=(async()=>{
+   const {data,error}=await api.functions.invoke("pub-quiz-editor-access",{body:{key}});
+   if(error||!data?.token_hash)throw Error("Privatna poveznica nije potvrđena.");
+   const login=await api.auth.verifyOtp({token_hash:data.token_hash,type:"email"});
+   if(login.error||!login.data.session?.user)throw Error("Pristup uređivaču nije uspostavljen.");
+   history.replaceState(null,"",location.pathname+location.search);
+   return login.data.session.user;
+  })().finally(()=>{ktgEditorSessionPending=null;});
+  return await ktgEditorSessionPending;
+ }
+ const {data,error}=await api.auth.getSession();
  if(error)throw error;
  const user=data.session?.user;
- if(!user&&required)throw Error("Prijava je istekla. Ponovno otvori uređivač kviza.");
+ if(!user&&required)throw Error("Otvori svoju privatnu poveznicu uređivača. Nije potrebna prijava e-poštom.");
  return user||null;
 }
 // Authoring always uses durable storage. Authenticate once on entering the editor.
@@ -1394,13 +1408,7 @@ async function ktgOpenEditor(mode="edit"){
  ktgEditorOpening=true;
  try{
   const user=await ktgMediaUser();
-  if(!user){
-   sessionStorage.setItem("ktg-editor-resume",JSON.stringify({mode,id:project?.id||""}));
-   const redirectTo=new URL(location.pathname,location.origin).href;
-   const {error}=await ktgMediaApi().auth.signInWithOAuth({provider:"google",options:{redirectTo}});
-   if(error){sessionStorage.removeItem("ktg-editor-resume");throw error;}
-   return;
-  }
+  if(!user){toast("Otvori svoju privatnu poveznicu uređivača. Nema prijave e-poštom.",true);return;}
   sessionStorage.removeItem("ktg-editor-resume");
   if(mode==="new"){
    endPairing();clearTimeout(saveTimer);await persist();
@@ -2713,6 +2721,7 @@ async function init(){
   const remote=String(params.get("remote")||"").toUpperCase();
   if(stageMode&&room){connectAudience(room);return;}
   if(remote){connectRemoteController(remote,params.get("auth")||"");return;}
+  if(!stageMode&&new URLSearchParams(location.hash.slice(1)).has("editor")){try{await ktgMediaUser(true);}catch(error){toast(error.message,true);}}
   db=await openDB();
   let all=await storeAll("quizzes");
   const wanted=params.get("id")||localStorage.getItem("kviztogo_live_id");
@@ -2746,18 +2755,6 @@ async function init(){
    }
    localStorage.setItem("kviztogo_live_id",project.id);
    await ktgMediaHydrate(project);await persist(project);bindEditor();ensureChannel();await refreshSelect();renderAll();showView("home");
-   const pendingEditor=sessionStorage.getItem("ktg-editor-resume");
-   if(pendingEditor){
-    sessionStorage.removeItem("ktg-editor-resume");
-    try{
-     const pending=JSON.parse(pendingEditor);
-     if(await ktgMediaUser()){
-      const resumeQuiz=pending.id&&all.find(q=>q.id===pending.id);
-      if(resumeQuiz&&resumeQuiz!==project){project=resumeQuiz;localStorage.setItem("kviztogo_live_id",project.id);ensureChannel();await refreshSelect();}
-      await ktgOpenEditor(pending.mode==="new"?"new":"edit");
-     }else toast("Prijava nije dovršena. Ponovno otvori uređivač.",true);
-    }catch(error){toast("Uređivač nije otvoren: "+error.message,true);}
-   }
    $("saveStatus").textContent=cleanup.deleted?
     "✓ Ostavljeni Vol. 1 i Vol. 2. Uklonjeno suvišnih kvizova: "+cleanup.deleted:
     "✓ U Moji kvizovi spremaju se samo izričito dodani kvizovi.";
