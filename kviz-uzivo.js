@@ -1372,44 +1372,20 @@ function changeQuestionSize(action){
  renderAll();
 }
 
-/* Durable private media: account + quiz + round/rubric/question + media slot. */
-const KTG_MEDIA_BUCKET="pub-quiz-media",KTG_MEDIA_TABLE="pub_quiz_media";
+/* Shared pub editor media: quiz + round/rubric/question + media slot. */
+const KTG_MEDIA_BUCKET="pub-quiz-media",KTG_MEDIA_TABLE="pub_quiz_media",KTG_MEDIA_OWNER="ba151311-739e-4995-ba4d-f0c60c50eaf3";
 let ktgMediaClient=null,ktgMediaBusy=false;
 function ktgMediaApi(){
- if(!ktgMediaClient)ktgMediaClient=window.supabase?.createClient("https://hssfjguysejbosvholqu.supabase.co","sb_publishable_1wlZVov1csReXuZEgcuInA_7F7_gzIy",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:"ktg-private-pub-editor-session-v1"}});
+ if(!ktgMediaClient)ktgMediaClient=window.supabase?.createClient("https://hssfjguysejbosvholqu.supabase.co","sb_publishable_1wlZVov1csReXuZEgcuInA_7F7_gzIy",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"ktg-open-pub-editor-v1"}});
  if(!ktgMediaClient)throw Error("Supabase nije dostupan.");
  return ktgMediaClient;
 }
-let ktgEditorSessionPending=null;
-async function ktgMediaUser(required=false){
- const api=ktgMediaApi();
- const key=new URLSearchParams(location.hash.slice(1)).get("editor");
- if(key){
-  if(!ktgEditorSessionPending)ktgEditorSessionPending=(async()=>{
-   const {data,error}=await api.functions.invoke("pub-quiz-editor-access",{body:{key}});
-   if(error||!data?.token_hash)throw Error("Privatna poveznica nije potvrđena.");
-   const login=await api.auth.verifyOtp({token_hash:data.token_hash,type:"email"});
-   if(login.error||!login.data.session?.user)throw Error("Pristup uređivaču nije uspostavljen.");
-   history.replaceState(null,"",location.pathname+location.search);
-   return login.data.session.user;
-  })().finally(()=>{ktgEditorSessionPending=null;});
-  return await ktgEditorSessionPending;
- }
- const {data,error}=await api.auth.getSession();
- if(error)throw error;
- const user=data.session?.user;
- if(!user&&required)throw Error("Otvori svoju privatnu poveznicu uređivača. Nije potrebna prijava e-poštom.");
- return user||null;
-}
-// Authoring always uses durable storage. Authenticate once on entering the editor.
+// Direct authoring without email, access keys or user sessions.
 let ktgEditorOpening=false;
 async function ktgOpenEditor(mode="edit"){
  if(ktgEditorOpening)return;
  ktgEditorOpening=true;
  try{
-  const user=await ktgMediaUser();
-  if(!user){toast("Otvori svoju privatnu poveznicu uređivača. Nema prijave e-poštom.",true);return;}
-  sessionStorage.removeItem("ktg-editor-resume");
   if(mode==="new"){
    endPairing();clearTimeout(saveTimer);await persist();
    project=createQuiz();project.unsavedDraft=true;
@@ -1449,8 +1425,7 @@ function ktgMediaAssign(q,index,row){
 async function ktgMediaHydrate(p){
  if(!p)return false;
  try{
-  const user=await ktgMediaUser();if(!user)return false;
-  const {data,error}=await ktgMediaApi().from(KTG_MEDIA_TABLE).select("slot,object_path,filename,mime_type").eq("user_id",user.id).eq("quiz_key",ktgMediaQuizKey(p));
+  const {data,error}=await ktgMediaApi().from(KTG_MEDIA_TABLE).select("slot,object_path,filename,mime_type").eq("user_id",KTG_MEDIA_OWNER).eq("quiz_key",ktgMediaQuizKey(p));
   if(error)throw error;
   for(const row of data||[]){
    const parts=row.slot.split("/");if(parts.length!==4)continue;
@@ -1462,8 +1437,8 @@ async function ktgMediaHydrate(p){
  }catch(e){toast("Mediji sa Supabasea nisu učitani: "+e.message,true);return false;}
 }
 async function ktgMediaRead(id){
- const user=await ktgMediaUser(true),path=id.slice(6);
- if(!path.startsWith(user.id+"/"))throw Error("Ovaj medij pripada drugom računu.");
+ const path=id.slice(6);
+ if(!path.startsWith(KTG_MEDIA_OWNER+"/"))throw Error("Medij nije iz pohrane pub kvizova.");
  const cached=await ktgLocalGet("assets",id);if(cached?.blob)return cached;
  const {data,error}=await ktgMediaApi().storage.from(KTG_MEDIA_BUCKET).download(path);
  if(error)throw error;
@@ -1479,18 +1454,18 @@ async function ktgMediaChange(file,index){
  ktgMediaBusy=true;
  let newPath=null,committed=false;
  try{
-  const user=await ktgMediaUser(true),api=ktgMediaApi(),bucket=api.storage.from(KTG_MEDIA_BUCKET);
+  const api=ktgMediaApi(),bucket=api.storage.from(KTG_MEDIA_BUCKET);
   const quizKey=ktgMediaQuizKey(p),slot=ktgMediaSlot(pos,index);
-  const old=await api.from(KTG_MEDIA_TABLE).select("object_path").eq("user_id",user.id).eq("quiz_key",quizKey).eq("slot",slot).maybeSingle();
+  const old=await api.from(KTG_MEDIA_TABLE).select("object_path").eq("user_id",KTG_MEDIA_OWNER).eq("quiz_key",quizKey).eq("slot",slot).maybeSingle();
   if(old.error)throw old.error;
   toast(file?"Prenosim medij na Supabase…":"Uklanjam medij…");
   if(file){
    const ext=(file.name.match(/\.([a-z0-9]{1,10})$/i)||[])[1]||"bin";
-   newPath=user.id+"/"+quizKey+"/"+slot+"/"+uid()+"."+ext.toLowerCase();
+   newPath=KTG_MEDIA_OWNER+"/"+quizKey+"/"+slot+"/"+uid()+"."+ext.toLowerCase();
    const result=await bucket.upload(newPath,file,{contentType:file.type,upsert:false});
    if(result.error)throw result.error;
   }
-  const row={user_id:user.id,quiz_key:quizKey,slot,object_path:newPath,filename:file?.name||null,mime_type:file?.type||null,updated_at:new Date().toISOString()};
+  const row={user_id:KTG_MEDIA_OWNER,quiz_key:quizKey,slot,object_path:newPath,filename:file?.name||null,mime_type:file?.type||null,updated_at:new Date().toISOString()};
   const result=await api.from(KTG_MEDIA_TABLE).upsert(row,{onConflict:"user_id,quiz_key,slot"});
   if(result.error)throw result.error;
   committed=true;
@@ -2721,7 +2696,7 @@ async function init(){
   const remote=String(params.get("remote")||"").toUpperCase();
   if(stageMode&&room){connectAudience(room);return;}
   if(remote){connectRemoteController(remote,params.get("auth")||"");return;}
-  if(!stageMode&&new URLSearchParams(location.hash.slice(1)).has("editor")){try{await ktgMediaUser(true);}catch(error){toast(error.message,true);}}
+  if(!stageMode&&new URLSearchParams(location.hash.slice(1)).has("editor"))history.replaceState(null,"",location.pathname+location.search);
   db=await openDB();
   let all=await storeAll("quizzes");
   const wanted=params.get("id")||localStorage.getItem("kviztogo_live_id");
